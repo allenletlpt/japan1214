@@ -1025,6 +1025,63 @@
         }
         .modal-img-box img { display: block; width: 100%; height: auto; border-radius: 10px; cursor: zoom-in; background: #fff; }
         .modal-img-box img.is-zoomed { width: 170%; max-width: none; cursor: zoom-out; }
+        .modal-img-box img.is-qr {
+            image-rendering: pixelated;
+            width: 100%;
+            max-width: 300px;
+            margin: 8px auto;
+            padding: 18px;
+            background: #fff;
+            border: 1px solid var(--line);
+        }
+        .jr-ticket-box {
+            margin-top: 9px;
+            background: #fff;
+            border: 1.5px solid #cfe3ff;
+            border-radius: 14px;
+            padding: 10px;
+            display: flex;
+            gap: 11px;
+            align-items: center;
+            box-shadow: 0 3px 10px rgba(91, 142, 244, .08);
+        }
+        .jr-qr-thumb {
+            flex: 0 0 88px;
+            width: 88px;
+            height: 88px;
+            background: #fff;
+            border: 1.5px solid #dbe7ff;
+            border-radius: 10px;
+            padding: 7px;
+            cursor: pointer;
+            position: relative;
+        }
+        .jr-qr-thumb img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            image-rendering: pixelated;
+        }
+        .jr-ticket-info { flex: 1; min-width: 0; }
+        .jr-code-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin: 3px 0 7px;
+        }
+        .jr-code-val {
+            font-family: Consolas, 'Courier New', monospace;
+            font-weight: 700;
+            font-size: .88rem;
+            background: #f4f8ff;
+            border: 1px dashed #c4d8fc;
+            border-radius: 7px;
+            padding: 2px 7px;
+            color: #1e293b;
+            word-break: break-all;
+            user-select: all;
+        }
         .modal-footer { padding: 9px 12px; border-top: 1px solid var(--line); }
         .modal-footer button {
             width: 100%;
@@ -1076,8 +1133,8 @@
             <button type="button" class="update-badge" id="update-badge" title="點擊切換完整更新時間">
                 <span class="ub-dot" aria-hidden="true"></span>
                 <span>🕒</span>
-                <span class="ub-short">更新 <time datetime="2026-11-30T14:36:00+08:00">11/30 14:36</time></span>
-                <span class="ub-full">更新：<time datetime="2026-11-30T14:36:00+08:00">2026/11/30 14:36（台灣時間）</time></span>
+                <span class="ub-short">更新 <time datetime="2026-12-01T08:37:00+08:00">12/01 08:37</time></span>
+                <span class="ub-full">更新：<time datetime="2026-12-01T08:37:00+08:00">2026/12/01 08:37（台灣時間）</time></span>
             </button>
             <div class="snowflakes" aria-hidden="true">
                 <span>❄️</span><span>❅</span><span>✦</span><span>❄️</span><span>❆</span><span>✧</span>
@@ -1266,7 +1323,20 @@
                             <span class="tag">🎫 預訂編號：E74972</span>
                             <div class="route">🚆 <b>車廂座位：</b>4 號車 13 番 C 席、13 番 D 席<br>
                             📍 函館（10:05 發）➜ 札幌（14:01 到，車程約 3 小時 56 分）<br>
-                            ℹ️ 不需要註冊 IC 卡（請預留時間於 JR 窗口／售票機領取紙本車票）。</div>
+                            ℹ️ 不需要註冊 IC 卡（建議 12/14 或 12/15 提前於 JR 函館站指定席售票機取票，並備妥原刷卡實體信用卡）。</div>
+                            <div class="jr-ticket-box">
+                                <div class="jr-qr-thumb js-zoom" data-src="img/jr_hokuto7_qr.png" data-title="JR 特急北斗 7 號 取票 QR 碼（E74972）" data-qr="1" title="點擊放大 QR 碼">
+                                    <img src="img/jr_hokuto7_qr.png" alt="JR 特急北斗 7 號 取票 QR 碼" loading="lazy">
+                                </div>
+                                <div class="jr-ticket-info">
+                                    <div style="font-size:.82rem;color:var(--muted);font-weight:700;">JR 取票用訂票代碼</div>
+                                    <div class="jr-code-row">
+                                        <span class="jr-code-val">32342313702521248</span>
+                                        <button type="button" class="copy-btn js-copy" data-copy="32342313702521248">📋 複製</button>
+                                    </div>
+                                    <button type="button" class="btn-barcode js-zoom" data-src="img/jr_hokuto7_qr.png" data-title="JR 特急北斗 7 號 取票 QR 碼（E74972）" data-qr="1">📱 放大取票 QR 碼</button>
+                                </div>
+                            </div>
                         </div>
                         <div class="tl-item">
                             <span class="tl-time">下午・神社</span>
@@ -2052,8 +2122,8 @@
                 scrollToEl($target);
             });
 
-            // ---------- 一鍵複製英文地址 ----------
-            $("#btn-copy-addr").on("click", function () {
+            // ---------- 一鍵複製英文地址／取票代碼 ----------
+            $(document).on("click", "#btn-copy-addr, .js-copy", function () {
                 var $btn = $(this);
                 var text = $btn.data("copy");
                 function done() {
@@ -2149,8 +2219,8 @@
             });
 
             // ---------- 圖片／條碼放大彈窗 ----------
-            function openModal(src, title) {
-                $("#modal-img").removeClass("is-zoomed").attr("src", src);
+            function openModal(src, title, isQr) {
+                $("#modal-img").removeClass("is-zoomed").toggleClass("is-qr", !!isQr).attr("src", src);
                 $("#modal-title").text(title || "圖片放大");
                 $(".modal-img-box").scrollTop(0).scrollLeft(0);
                 $("#image-modal").addClass("is-active");
@@ -2162,7 +2232,7 @@
                 $("body").css("overflow", "");
                 setTimeout(function () {
                     if (!$("#image-modal").hasClass("is-active")) {
-                        $("#modal-img").removeClass("is-zoomed").attr("src", "");
+                        $("#modal-img").removeClass("is-zoomed is-qr").attr("src", "");
                     }
                 }, 300);
             }
@@ -2170,7 +2240,7 @@
             $(document).on("click", ".js-zoom", function (e) {
                 e.preventDefault();
                 e.stopPropagation();
-                openModal($(this).data("src"), $(this).data("title"));
+                openModal($(this).data("src"), $(this).data("title"), $(this).data("qr"));
             });
 
             $("#modal-img").on("click", function (e) {
