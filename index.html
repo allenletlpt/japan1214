@@ -871,6 +871,54 @@
         .fee.free .amt { color: var(--green); }
         .fee.pct .amt { color: var(--accent-dark); }
         .fee.fix .amt { color: var(--red); }
+        .drug-fee-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 7px;
+            margin-top: 8px;
+        }
+        .drug-fee-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: #f9fbff;
+            border: 1.5px solid #e4ecfa;
+            border-radius: 12px;
+            padding: 8px 11px;
+        }
+        .drug-fee-row.is-free {
+            background: #f3fdf8;
+            border-color: #bfead5;
+        }
+        .df-left {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+        .df-name { font-weight: 700; color: var(--primary); font-size: .92rem; }
+        .df-plat {
+            font-size: .72rem;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .df-plat.jt { background: #fff0e0; color: #b55400; border: 1px solid #ffd5a8; }
+        .df-plat.gb { background: #e3f0ff; color: #1a56b0; border: 1px solid #bcd8ff; }
+        .df-plat.jp { background: #eef0ff; color: #4a3fb5; border: 1px solid #cfd3ff; }
+        .df-pct {
+            flex-shrink: 0;
+            font-weight: 900;
+            font-size: .9rem;
+            padding: 2px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .df-pct.free { background: #d4f7e5; color: #137a4b; }
+        .df-pct.paid { background: #ffe4e8; color: #c42343; }
 
         .checklist { display: grid; grid-template-columns: 1fr; gap: 7px; }
         .check-item {
@@ -1116,6 +1164,7 @@
             .coupon-thumb { flex-basis: 104px; height: 104px; }
             .flow { grid-template-columns: repeat(6, 1fr); }
             .checklist { grid-template-columns: 1fr 1fr; }
+            .drug-fee-list { grid-template-columns: 1fr 1fr; }
             .card-head { padding: 14px 16px; }
             .card-body { padding: 8px 18px 18px; }
             .filter-bar { margin: 0 0 12px; padding: 2px 0 6px; flex-wrap: wrap; }
@@ -1133,8 +1182,8 @@
             <button type="button" class="update-badge" id="update-badge" title="點擊切換完整更新時間">
                 <span class="ub-dot" aria-hidden="true"></span>
                 <span>🕒</span>
-                <span class="ub-short">更新 <time datetime="2026-12-01T08:37:00+08:00">12/01 08:37</time></span>
-                <span class="ub-full">更新：<time datetime="2026-12-01T08:37:00+08:00">2026/12/01 08:37（台灣時間）</time></span>
+                <span class="ub-short">更新 <time datetime="2026-12-01T13:34:00+08:00">12/01 13:34</time></span>
+                <span class="ub-full">更新：<time datetime="2026-12-01T13:34:00+08:00">2026/12/01 13:34（台灣時間）</time></span>
             </button>
             <div class="snowflakes" aria-hidden="true">
                 <span>❄️</span><span>❅</span><span>✦</span><span>❄️</span><span>❆</span><span>✧</span>
@@ -1931,7 +1980,8 @@
             </div>
 
             <div class="tab-pane active" id="tab-jp">
-                🌐 <a href="https://jprefund.com" target="_blank"><strong>jprefund.com</strong></a>
+                🌐 <a href="https://jprefund.com" target="_blank"><strong>jprefund.com</strong></a><br>
+                <span style="font-size:.86rem;color:var(--muted);">配合店家：Welcia 藥妝、國民 KoKuMiN、3COINS、連鎖服飾等</span>
                 <ol>
                     <li>用 Email 註冊驗證、設密碼，填護照與上方英文地址</li>
                     <li>結帳拍下螢幕的 <code>Transaction ID</code> 與 QR Code</li>
@@ -1942,7 +1992,7 @@
 
             <div class="tab-pane" id="tab-jt">
                 🌐 <a href="https://j-taxrefund.com" target="_blank"><strong>j-taxrefund.com</strong></a><br>
-                <span style="font-size:.86rem;color:var(--muted);">配合店家：<strong>札幌藥妝</strong>、Outlet、運動／服飾品牌等</span>
+                <span style="font-size:.86rem;color:var(--muted);">配合店家：<strong>鶴羽／札幌／SUNDRUG／大國藥妝</strong>、松本清、Drug eleven、Outlet 等</span>
                 <ol>
                     <li><strong class="hl">退現金免掃碼：</strong>在<strong>札幌藥妝</strong>等配合店家選<strong>退現金</strong>者，<strong>無須掃描註冊明細 QR Code</strong>。</li>
                     <li><strong class="hl">回飯店或 180 日內補登：</strong>若要線上退卡／查紀錄，用信箱收到的「<strong>登入 ID</strong>」＋密碼登入，再掃單據官方 QR Code 即可。</li>
@@ -2011,12 +2061,31 @@
                     <div class="amt">¥770</div>
                 </div>
                 <div class="fee fix">
-                    <div class="st">定額店家<br>SUGI / EDION</div>
-                    <span class="fb">¥160 / ¥210</span>
-                    <div class="amt">¥840 / 790</div>
+                    <div class="st">定額店家<br>EDION / 3COINS</div>
+                    <span class="fb">¥210 / ¥320</span>
+                    <div class="amt">¥790 / 680</div>
                 </div>
             </div>
-            <p style="font-size:.82rem;color:var(--muted);margin:6px 2px 0;">※ 11 月新制後百貨多為 2.3%；3COINS 固定扣 ¥320（實退 ¥680）。若再去機場 Cash JAPAN 領現會再扣退稅額 10%（最低 ¥100）。</p>
+            <p style="font-size:.82rem;color:var(--muted);margin:6px 2px 0;">※ 11 月新制後百貨多為 2.3%；EDION 固定扣 ¥210（實退 ¥790）、3COINS 固定扣 ¥320（實退 ¥680）。若再去機場 Cash JAPAN 領現會再扣退稅額 10%（最低 ¥100）。</p>
+
+            <details class="sub" open id="drugstore-fees">
+                <summary>💊 日本 9 大藥妝店退稅手續費一覽（未稅價計算）</summary>
+                <div class="sub-body">
+                    <p style="font-size:.84rem;color:var(--muted);margin-top:0;">💡 以未稅價為分母計算 % 數（一般消費稅 10%，若扣 1.5% 則實拿 8.5%）。</p>
+                    <div class="drug-fee-list">
+                        <div class="drug-fee-row is-free"><div class="df-left"><span class="df-name">1. 鶴羽藥妝</span><span class="df-plat jt">J-TaxRefund</span></div><span class="df-pct free">0% 免手續費</span></div>
+                        <div class="drug-fee-row is-free"><div class="df-left"><span class="df-name">2. 札幌藥妝</span><span class="df-plat jt">J-TaxRefund</span></div><span class="df-pct free">0% 免手續費</span></div>
+                        <div class="drug-fee-row is-free"><div class="df-left"><span class="df-name">3. SUNDRUG</span><span class="df-plat jt">J-TaxRefund</span></div><span class="df-pct free">0% 免手續費</span></div>
+                        <div class="drug-fee-row is-free"><div class="df-left"><span class="df-name">4. 大國藥妝</span><span class="df-plat jt">J-TaxRefund</span></div><span class="df-pct free">0% 免手續費</span></div>
+                        <div class="drug-fee-row is-free"><div class="df-left"><span class="df-name">5. SUGI 藥局</span><span class="df-plat gb">Global Blue</span></div><span class="df-pct free">0% 免手續費</span></div>
+                        <div class="drug-fee-row"><div class="df-left"><span class="df-name">6. 松本清 / Cocokara Fine</span><span class="df-plat jt">J-TaxRefund</span></div><span class="df-pct paid">0.33%</span></div>
+                        <div class="drug-fee-row"><div class="df-left"><span class="df-name">7. Drug eleven</span><span class="df-plat jt">J-TaxRefund</span></div><span class="df-pct paid">1%</span></div>
+                        <div class="drug-fee-row"><div class="df-left"><span class="df-name">8. Welcia 藥妝</span><span class="df-plat jp">JPrefund</span></div><span class="df-pct paid">1.18%</span></div>
+                        <div class="drug-fee-row"><div class="df-left"><span class="df-name">9. 國民 KoKuMiN</span><span class="df-plat jp">JPrefund</span></div><span class="df-pct paid">1.25%</span></div>
+                    </div>
+                    <div class="tip-box">⚠️ <strong>注意：機場退現金手續費無法吸收！</strong>即使上述藥妝店端 0% 免手續費，若至機場 Cash JAPAN 領現金仍須自付機場領現服務費（退稅額 10%、最低 ¥100）。</div>
+                </div>
+            </details>
 
             <div class="small-title">☑️ 出境前檢查表 <span style="font-size:.8rem;color:var(--muted);font-weight:normal;">（點擊打勾，自動記住）</span></div>
             <div class="checklist" id="tax-checklist">
