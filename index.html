@@ -1144,6 +1144,199 @@
             font-family: inherit;
         }
 
+        /* ===== 隱私鎖定徽章與密碼驗證介面 ===== */
+        .privacy-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 3;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 255, 255, .92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(255, 255, 255, .75);
+            border-radius: 999px;
+            padding: 5px 11px 5px 9px;
+            box-shadow: 0 4px 14px rgba(48, 63, 159, .18);
+            color: var(--primary);
+            font-family: inherit;
+            font-size: .74rem;
+            font-weight: 700;
+            line-height: 1.2;
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            opacity: 0;
+            transform: translate3d(-16px, -10px, 0) scale(.86);
+            transition: opacity .5s ease, transform .55s cubic-bezier(.34, 1.56, .64, 1), background .2s, color .2s;
+        }
+        .privacy-badge.is-shown {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+        .privacy-badge:active { transform: scale(.95); }
+        .privacy-badge.is-unlocked {
+            background: rgba(234, 251, 242, .94);
+            color: #137a4b;
+            border-color: rgba(154, 230, 190, .9);
+        }
+
+        .privacy-lock {
+            background: #f8fbff;
+            border: 1.5px dashed #b9d2fc;
+            border-radius: 14px;
+            padding: 11px 13px;
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .privacy-lock .pl-info {
+            font-size: .86rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.45;
+        }
+        .privacy-lock .pl-sub {
+            display: block;
+            font-size: .76rem;
+            color: var(--muted);
+            font-weight: 500;
+            margin-top: 2px;
+        }
+        .privacy-lock.is-hero {
+            background: rgba(255, 255, 255, .18);
+            border-color: rgba(255, 255, 255, .55);
+            margin-top: 6px;
+            padding: 8px 11px;
+        }
+        .privacy-lock.is-hero .pl-info { color: #fff; }
+        .privacy-lock.is-hero .pl-sub { color: rgba(255, 255, 255, .9); }
+
+        .privacy-unlock-btn {
+            background: linear-gradient(135deg, #5b8ef4, #ff7597);
+            color: #fff;
+            border: 0;
+            border-radius: 999px;
+            padding: 6px 13px;
+            font-size: .8rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            white-space: nowrap;
+            box-shadow: 0 3px 8px rgba(91, 142, 244, .25);
+        }
+        .privacy-unlock-btn:active { transform: scale(.96); }
+        .privacy-lock.is-hero .privacy-unlock-btn {
+            background: rgba(255, 255, 255, .95);
+            color: var(--accent-dark);
+        }
+
+        .addr-locked-hint {
+            font-size: .84rem;
+            color: var(--muted);
+            margin-top: 6px;
+            padding: 8px 10px;
+            background: #f8fbff;
+            border: 1.5px dashed #cfe3ff;
+            border-radius: 10px;
+        }
+
+        .klook-ticket-box {
+            border-color: #ffd6b3;
+            box-shadow: 0 3px 10px rgba(255, 138, 76, .12);
+        }
+        .ticket-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .ticket-actions .btn-barcode { flex: 1 1 130px; }
+        .btn-voucher-full {
+            background: linear-gradient(135deg, #5b8ef4, #4073e0);
+            box-shadow: 0 4px 10px rgba(64, 115, 224, .25);
+        }
+
+        .pwd-modal-box { max-width: 380px; }
+        .pwd-body { padding: 16px; }
+        .pwd-desc {
+            margin: 0 0 12px;
+            font-size: .88rem;
+            color: var(--text);
+            line-height: 1.55;
+        }
+        .pwd-input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px 14px;
+            border: 2px solid #d5e3fc;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-align: center;
+            color: var(--primary);
+            background: #f9fbff;
+            font-family: inherit;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .pwd-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(91, 142, 244, .18);
+            background: #fff;
+        }
+        .pwd-input.is-error {
+            border-color: var(--red);
+            background: #fff5f7;
+            animation: pwdShake .32s ease;
+        }
+        @keyframes pwdShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+        .pwd-error {
+            min-height: 1.2em;
+            margin-top: 7px;
+            font-size: .8rem;
+            font-weight: 700;
+            color: var(--red);
+            text-align: center;
+        }
+        .pwd-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .pwd-submit {
+            flex: 1;
+            background: linear-gradient(135deg, #5b8ef4, #ff7597);
+            color: #fff;
+            border: 0;
+            border-radius: 12px;
+            padding: 10px;
+            font-weight: 700;
+            font-size: .92rem;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .pwd-cancel {
+            background: #f1f5fb;
+            color: var(--muted);
+            border: 1px solid #dce6f7;
+            border-radius: 12px;
+            padding: 10px 16px;
+            font-weight: 700;
+            font-size: .92rem;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
         /* ===== 平板／桌機（寬螢幕加強排版） ===== */
         @media (max-width: 639px) {
             html { font-size: 120%; }
@@ -1155,6 +1348,7 @@
             .hero { margin: 0 -20px 18px; padding: 52px 24px 24px; }
             .hero h1 { font-size: 1.85rem; }
             .flight { font-size: .92rem; }
+            .privacy-badge { top: 14px; left: 18px; font-size: .82rem; padding: 6px 14px; }
             .update-badge { top: 14px; right: 18px; font-size: .82rem; padding: 6px 14px; }
             .chips { margin: 0; padding-left: 2px; padding-right: 2px; flex-wrap: wrap; }
             .chip { flex: 1 1 0; }
@@ -1178,12 +1372,16 @@
 
         <!-- ===== 頁首：標題＋航班 ===== -->
         <header class="hero" id="top">
+            <button type="button" class="privacy-badge" id="privacy-badge" title="點擊輸入密碼解鎖或重新上鎖">
+                <span class="pb-icon">🔒</span>
+                <span class="pb-text">隱私鎖定</span>
+            </button>
             <!-- 頁首右上角更新時間（更新頁面內容時，請一併更新此時間） -->
             <button type="button" class="update-badge" id="update-badge" title="點擊切換完整更新時間">
                 <span class="ub-dot" aria-hidden="true"></span>
                 <span>🕒</span>
-                <span class="ub-short">更新 <time datetime="2026-12-08T08:30:00+08:00">12/08 08:30</time></span>
-                <span class="ub-full">更新：<time datetime="2026-12-08T08:30:00+08:00">2026/12/08 08:30（台灣時間）</time></span>
+                <span class="ub-short">更新 <time datetime="2026-12-10T18:03:00+08:00">12/10 18:03</time></span>
+                <span class="ub-full">更新：<time datetime="2026-12-10T18:03:00+08:00">2026/12/10 18:03（台灣時間）</time></span>
             </button>
             <div class="snowflakes" aria-hidden="true">
                 <span>❄️</span><span>❅</span><span>✦</span><span>❄️</span><span>❆</span><span>✧</span>
@@ -1204,15 +1402,11 @@
             </div>
             <div class="flight airport-transfer">
                 <div class="lbl">🚗 已安排機場接送</div>
-                <div class="transfer-row">
-                    <span><strong>去程</strong> <time datetime="2026-12-14T09:00">12/14 09:00</time> 板橋區 ➜ 桃園機場</span>
-                    <a class="transfer-link" href="https://www.tms.tw/27998E" target="_blank" rel="noopener">🔍 查詢</a>
-                    <span class="transfer-code">驗證碼 1278</span>
-                </div>
-                <div class="transfer-row">
-                    <span><strong>回程</strong> <time datetime="2026-12-19T18:15">12/19 18:15</time> 桃園機場 ➜ 板橋區</span>
-                    <a class="transfer-link" href="https://www.tms.tw/933315" target="_blank" rel="noopener">🔍 查詢</a>
-                    <span class="transfer-code">驗證碼 3600</span>
+                <div class="privacy-slot" data-private-key="transfer">
+                    <div class="privacy-lock is-hero">
+                        <div class="pl-info">🔒 機場接送查詢連結與驗證碼已上鎖<span class="pl-sub">含去程／回程接送地點、查詢連結與驗證碼</span></div>
+                        <button type="button" class="privacy-unlock-btn js-unlock-privacy">🔑 輸入密碼查看</button>
+                    </div>
                 </div>
             </div>
         </header>
@@ -1372,21 +1566,12 @@
                             <span class="tl-time">10:05 ➜ 14:01</span>
                             <div class="tl-title">JR 特急北斗 7 號（Hokuto 7）：函館 ➜ 札幌</div>
                             <p>退房後出發，沿途欣賞內浦灣海景與雪景（大人 2 人・指定座席）。</p>
-                            <span class="tag">🎫 預訂編號：E74972</span>
-                            <div class="route">🚆 <b>車廂座位：</b>4 號車 13 番 C 席、13 番 D 席<br>
-                            📍 函館（10:05 發）➜ 札幌（14:01 到，車程約 3 小時 56 分）<br>
+                            <div class="route">📍 函館（10:05 發）➜ 札幌（14:01 到，車程約 3 小時 56 分）<br>
                             ℹ️ 不需要註冊 IC 卡（建議 12/14 或 12/15 提前於 JR 函館站指定席售票機取票，並備妥原刷卡實體信用卡）。</div>
-                            <div class="jr-ticket-box">
-                                <div class="jr-qr-thumb js-zoom" data-src="img/jr_hokuto7_qr.png" data-title="JR 特急北斗 7 號 取票 QR 碼（E74972）" data-qr="1" title="點擊放大 QR 碼">
-                                    <img src="img/jr_hokuto7_qr.png" alt="JR 特急北斗 7 號 取票 QR 碼" loading="lazy">
-                                </div>
-                                <div class="jr-ticket-info">
-                                    <div style="font-size:.82rem;color:var(--muted);font-weight:700;">JR 取票用訂票代碼</div>
-                                    <div class="jr-code-row">
-                                        <span class="jr-code-val">32342313702521248</span>
-                                        <button type="button" class="copy-btn js-copy" data-copy="32342313702521248">📋 複製</button>
-                                    </div>
-                                    <button type="button" class="btn-barcode js-zoom" data-src="img/jr_hokuto7_qr.png" data-title="JR 特急北斗 7 號 取票 QR 碼（E74972）" data-qr="1">📱 放大取票 QR 碼</button>
+                            <div class="privacy-slot" data-private-key="jr">
+                                <div class="privacy-lock">
+                                    <div class="pl-info">🔒 JR 訂票憑證與 QR 碼已上鎖<span class="pl-sub">含預訂編號、座位資訊、取票 QR 碼與訂票代碼</span></div>
+                                    <button type="button" class="privacy-unlock-btn js-unlock-privacy">🔑 輸入密碼查看</button>
                                 </div>
                             </div>
                         </div>
@@ -1557,7 +1742,12 @@
                             <span class="tl-time">09:30 去程出發</span>
                             <div class="tl-title">富良野・美瑛冬季點燈一日遊（Klook）</div>
                             <p>大通地鐵站 31 號出口集合出發（請提前 10 分鐘抵達，尋找持 Klook 標誌導遊）。</p>
-                            <span class="tag">🎫 訂單編號：FPJ986503</span>
+                            <div class="privacy-slot" data-private-key="klook">
+                                <div class="privacy-lock">
+                                    <div class="pl-info">🔒 Klook 憑證圖片與訂單已上鎖<span class="pl-sub">含訂單編號、憑證號、乘車 QR 碼與完整憑證圖片</span></div>
+                                    <button type="button" class="privacy-unlock-btn js-unlock-privacy">🔑 輸入密碼查看</button>
+                                </div>
+                            </div>
                         </div>
                         <div class="tl-item">
                             <span class="tl-time">自由活動 1 小時 30 分</span>
@@ -1993,11 +2183,13 @@
             </div>
 
             <div class="addr-card">
-                <div class="addr-head">
-                    <span>🏠 我的台灣英文地址（註冊貼上用）</span>
-                    <button type="button" class="copy-btn" id="btn-copy-addr" data-copy="5 F.-8, No. 8, Nanya E. Rd., Banqiao Dist., New Taipei City 220053, Taiwan (R.O.C.)">📋 複製</button>
+                <div class="privacy-slot" data-private-key="addr">
+                    <div class="addr-head">
+                        <span>🏠 我的台灣英文地址（註冊貼上用）</span>
+                        <button type="button" class="privacy-unlock-btn js-unlock-privacy">🔑 輸入密碼查看</button>
+                    </div>
+                    <div class="addr-locked-hint">🔒 個人英文地址已上鎖，請輸入密碼後顯示與複製</div>
                 </div>
-                <div class="addr-text">5 F.-8, No. 8, Nanya E. Rd., Banqiao Dist., New Taipei City 220053, Taiwan (R.O.C.)</div>
             </div>
 
             <div class="flow">
@@ -2179,18 +2371,170 @@
         </div>
     </div>
 
+    <!-- ===== 隱私資訊密碼驗證彈窗 ===== -->
+    <div id="privacy-modal" class="modal-overlay" aria-hidden="true">
+        <div class="modal-box pwd-modal-box">
+            <div class="modal-header">
+                <div class="modal-title">🔒 隱私資訊密碼驗證</div>
+                <button type="button" class="modal-close" id="close-privacy-modal" title="關閉">&times;</button>
+            </div>
+            <div class="pwd-body">
+                <p class="pwd-desc">請輸入密碼以解鎖本頁面中的 Klook 憑證圖片、JR 訂票 QR 碼、機場接送驗證碼與個人英文地址。</p>
+                <form id="privacy-form">
+                    <input type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="privacy-pwd-input" class="pwd-input" placeholder="請輸入密碼" required>
+                    <div class="pwd-error" id="privacy-error"></div>
+                    <div class="pwd-actions">
+                        <button type="button" class="pwd-cancel" id="cancel-privacy-modal">取消</button>
+                        <button type="submit" class="pwd-submit">🔓 解鎖查看</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <script>
-        // 使用 jQuery 處理：右上角更新時間浮現、卡片摺疊、區塊導覽、優惠券篩選、退稅分頁、檢查表、圖片放大
+        // 使用 jQuery 處理：右上角更新時間浮現、隱私密碼鎖定、卡片摺疊、區塊導覽、優惠券篩選、退稅分頁、檢查表、圖片放大
         $(function () {
 
-            // ---------- 右上角更新時間動態浮現與點擊切換 ----------
+            // ---------- 右上角更新時間＆左上角隱私鎖定徽章動態浮現 ----------
             setTimeout(function () {
-                $("#update-badge").addClass("is-shown");
+                $("#update-badge, #privacy-badge").addClass("is-shown");
             }, 220);
 
             $("#update-badge").on("click", function () {
                 $(this).toggleClass("is-expanded");
             });
+
+            // ---------- 隱私資訊密碼驗證（預設密碼解鎖） ----------
+            var PRIVACY_SESSION_KEY = "hokkaido2026_privacyKey";
+            var PRIVATE_BLOCKS = {
+                transfer: "fnoLDw1VWEMRUl1UQkIMF0VDUFtCV1RHHENeQhMPOxUREREJQkFQWw8NQkFDXl9SD9S/jtaZugkeQkVHXl9WCxENRVxcVBFRUEVUQVhcVAgTAwEHBxwABxwABWEBCAsFARMPBAMeAAERAQgPAQENGkVYXFAPEdeojteYvtS8sRXTr60V15Cy0K2j15yu1JGBDR5CRVBfDz8REREVDVARVl1QQkYME0VHUF9CU1RDHFlYX1oXEVlDUFcME11FRUFGCx4eQkZGH0FcQh9BRh4DAggICXATEUVUQ1ZUQQwTblddUF9eExFDUF0ME1teXkFQX1RDFw/BrqG8EdeqlNmYlw0eUAs7EREVEQ1CRVBfEVZdUEJGDBNFR1BfQlNUQxxWXlVUFw/YmKLZnLjSk40RBAMGCQkeQkFUXw87CR5VWEMPOw1RWEcRVl1QQkYME0VHUF9CU1RDHEdeRhMLOxERFRENQkVQXw8JQkVDWl9WD9Cqr9adug0eRkVDXltWDxEJRVhcUBFVUEFURVhYVAwTBwEDBxgAAxwECGUADQsABBcPAAMaAAgRBAkLAAANHkVcXFQPFdeQstCto9ecrtSRgRHTr6kR16yK15i60LyxDRpCQVBbDzsRFRERDVQRUl1UQkIMF0VDUFtCV1RHHF1YW1oTEV1DVFcIE1lFQUFCCxoeRkZCH0VcRh9FRhoIAgIGAAQTFUVQQ1JURQwXblNdVF9aExVDVF0IE19eWkFUX1BDEw/FrqW8FdeulN2Ykw0aUA87FREREQlCQVBbEVJdVEJCDBdFQ1BbQldURxxSXlFUEw/cmKbZmLjWk4kRAgcFAQ0eRkFQXws7DR5RWEcP",
+                jr: "fnoLDw1CQVRfEVJZUEJCCBNFUFITD8Gqv5oR3JGh2Z2z1oad2aiu2o2rdAIFCAYHDR5CRVBfDz8NVVhDEVJdVEJCDBdDXkRBVBMRRkVIXVAME1xUQ1ZYWxxFXkULB0FNChMPxa6rtxUNUw/dirvUjrPUi5LVjLzajasNGlMPBRXZqK7dirsRBAIR1qCbEXIV1Imc1rGwAAYR1qSfEXUR0ImcDRpVWEcLOw1VXEcRUllQQkIIE1tDGEVYUl5URRxXXkkTCzsRERURDVVcRxFSWVBCQggTW0MYQEMcQVlEXFcRW0IYS15eWBMRVVRFUBxGQ1IMF1hcVhpbQ25dXlpEQV4GbkRDH0FbVhMRUVBFUBhFWEVZVAwTf2MR1ryI17GQ1L2m06emEQIR2aiqEdS+o9aUmRVgYxHSk43eibl0BgEIBgPajbgTFVVQRVQcQEMIEwATFUVYRVlUDBPciq/XprvXpYvUlZYVYGMR0pONEws7EREVERERFRENWFhWEUJHUgwTXFxWHl9DbllaWkRFWgZuQEcfQV9SExFQWUUME39jEda8iNexkNS9ptOnphECEdmoqhHUvqPWlJkVYGMR0pONExVdXlBRWF9WCBNdUE9IEw8/ERERFQ0eVVxHDzsVERERCVVYRxVSXVBGQgwTX0McRVxSWlRBHFhfU14TDz8REREVERERFQ1VWEMRQkVMXVQMF1deX0EcQlhPVAsfDQNDVFgKUl5ZXkMLQ1BDGRgcXERBVFUYDldeX0EcRlRcVllFDwYBAQ4TD3tnEdS+o9aUmdKlmdmds9aUndWKktKTjQ0aVVhHCzsRERUREREVEQ1VXEcRUllQQkIIE1tDGFJeVVAcQ15CEw87FRERERUREREVERERCUJBUFsRUl1UQkIMF1tDHFZeVVQYR1BdFw8CAwYFAwIEAgYBBwQDAAcFCQ0aQkFQWw87ERUREREVERERFRERDVdERUVaXxFFTEFUDBdTREVBXl8TFVJdUEZCDBNWXkFIGFNFXxVbQhxWXkFIFxFVUEFQHFJaQUgMFwIDAgEDAgAGBgEDAAMAAwEJEw/FrqK6FdmVtt2SjA0aU0RFQV5fDz8REREVERERFQ0eVVxHDzsVERERFREREQlTREVBXl8RQUhBVAgTU0RBRV5fFxFSXVRCQgwXU0VfGFNQQ1ZeVVQVW0IcT15eXBcRVVBBUBxCR1IME1xcVh5fQ25ZWlpERVoGbkBHH0FfUhMRVVRFUBxBWEVdUAwTe2cR1riM17GU0L2m16OmEQYV2aiuFdS+p9KUmRFkYxHWl43ejb10BgUMBgPeibgTEVFQRVAYQEMMFwATD8WuooAV16WP0JWW1Lqn1pSdEWBjFdaTjQkeU0RBRV5fCzsRERURDR5RWEcPPw0eVVxHDw==",
+                klook: "fnoLDw1CQVRfEVJZUEJCCBNFUFITD8Gqv5oR3Zmz1KOf1oad2aiu2o2rd2V7CAkDBAECCR5CQVRfDzsJVVhHFVJdUEZCDBNfQxxFXFJaVEEcU15NEVpdWl5aHEFYUlpQRRxTWkkTDz8REREVDVVYQxFSXVRCQgwXW0McREMcRV1EXFMVW0IcT15eXBcRVVBBUBxCR1IMEwQDAAlqR15EVllUQwcfQV9SExFVVEVQHEFYRV1QDBN6WV5eWhXViKndirsRZGMRclpVVN6JuXp9fggIAAADBAUAAQTeibgTEVFQRVAYQEMMFwATEUFYRV1QDBPYjq/Xor/XpY/QlZYRfl1eXl4RYGMV1pONFw87ERUREREVERENXFxWEUZDUgwXAAMADW5HXkBSWVRHAx9BW1YTEVRdRQwXel1eWloR1Yyp2Yq/EWBjFXJeVVATEV1aUFVYW1YME1lQS0gXDzsRFRERDRpVWEcLOxERFRENVVxHEVJZUEJCCBNbQxhFWFJeVEUcXF9XXhcPOxEVERERFRERDVFYRxFGRUhdUAwTV1pfRRxGWEtUDx8JA0dUXApWXl1eRwtHUEcZHBxYREVUURgKV1pfRRxCVFhWXUULBgUBChMLel1eWloR17Og2Zy82aiu2o25Z1pEUllQQxF/Wh/ejbwNHlVcRw87FRERERUREREJVVhHFVJdUEZCDBNfQxxSWlVUHEdeRhMLOxERFRERERUREREVEQ1CRVBfEVZdUEJGDBNbRxxSXlFUHEdUXRMPfn16CAwABAMABQQBAA0eQkVQXw8/ERERFRERERUREREVDVNEQUVeXxVFSEFQDBNTQEVFXlsTEVJZUEJCCBNSXkVIHFNBXxFbRhxSXkVIExFRUEVQGFJeQUwME3p5eggIBAQDBAEEAQQXD8GuproR2ZG22ZKIDR5TQEVFXlsPOxEVERERFRERDRpVWEcLOxERFRERERURDVVcRxFSWVBCQggTRVhWWlRFGFBSRVxeX0IXDzsRFRERERUREREVERENV0RFRVpfEUVMQVQMF1NERUFeXxMVUl1QRkIME1dFXxxXUENSWlVUEV9CHEtaXlwTFVVQRVQcQkNWDBMABwAJbkNeRFJdVEMDG0FfVhcRVVBBUBxFXEVdVAgTel1aXloR0Yip2Y67EWBnEXJeUVTejb16fXoMCAAEBwQFBAUE3o28ExFVVEVQHERDDBMEEw/BqqKAEdOlj9SRltWIrdmKuxVgYxHSk40NGlNERUFeXw8/ERERFRERERUREREVDVNEQUVeXxVFSEFQDBNTQEVFXlsTEVJZUEJCCBNTRVscU1BHUl5VUBFTRVscR15AUllURxxXRFldEVtGHEteWlwTEVFQRVAYQkNSCBMAAwQJbkdaRFJZUEMfQVtWExFRUEVQGEVYRVlUDBN+XV5eXhHUn7nXpIXTt6DZmLjejb13YXsMCQcEBQLejbwTD8GqorUR066U1qm61J+516SF07eg2Zi4DR5XREVFWl8POxUREREVERERCR5VWEMPOxEVERENGlVYRws7DR5RWEcP",
+                addr: "fnoLDw1VWEMRUl1UQkIMF1BVVUccWVRUVRMPPxERERUNQkFUXw/Bqr6REdO5oNavtdS+hdawkt26gNejttSthdSssdqNudmditS3v9mDjdGJu9ahmd6NvA0eQkVQXw8/ERERFQ1TREFFXl8VRUhBUAwTU0BFRV5bExFSWVBCQggTUl5FSBxTQV8TEVxVDBNXRV8cVl5BSBhQVVVHExFVVEVQHFZeQUgIEwQRcx8cCRkRf14bEQkdFX9QX0xQEXQbEWNVGx0Rc1RfQFhUXhF1XEJFHxkRf1RCEWVQXEFUWBVyWEVMEQMDBQEEAhkRZVBcRlBfFRljH3ofch8cEw/BqqK6Ed2VttmWjA0eV0RFRVpfDzsJHlVYQw87DVFYRxFWXVBCRgwTUFFVQxxBVElFFw8EEXMfHAkZEX9eGxEJHRV/UF9MUBF0GxFjVRsdEXNUX0BYVF4RdVxCRR8ZEX9UQhFlUFxBVFgVclhFTBEDAwUBBAIZEWVQXEZQXxUZYx96H3IfHA0eVVxHDw=="
+            };
+            var LOCKED_TEMPLATES = {};
+            $(".privacy-slot").each(function () {
+                var k = $(this).data("private-key");
+                if (k) LOCKED_TEMPLATES[k] = $(this).html();
+            });
+            var isPrivacyUnlocked = false;
+
+            function decodePrivateBlock(b64, pwd) {
+                if (!pwd) return null;
+                try {
+                    var bin = atob(b64);
+                    var keyBytes = new TextEncoder().encode(pwd);
+                    if (!keyBytes.length) return null;
+                    var out = new Uint8Array(bin.length);
+                    for (var i = 0; i < bin.length; i++) {
+                        out[i] = bin.charCodeAt(i) ^ keyBytes[i % keyBytes.length];
+                    }
+                    var decoded = new TextDecoder("utf-8", { fatal: true }).decode(out);
+                    if (decoded.indexOf("OK::") !== 0) return null;
+                    return decoded.slice(4);
+                } catch (err) {
+                    return null;
+                }
+            }
+
+            function unlockPrivacy(pwd, saveSession) {
+                var decodedMap = {};
+                var valid = true;
+                $.each(PRIVATE_BLOCKS, function (k, b64) {
+                    var html = decodePrivateBlock(b64, pwd);
+                    if (html === null) {
+                        valid = false;
+                        return false;
+                    }
+                    decodedMap[k] = html;
+                });
+                if (!valid) return false;
+
+                $(".privacy-slot").each(function () {
+                    var k = $(this).data("private-key");
+                    if (decodedMap[k] !== undefined) {
+                        $(this).html(decodedMap[k]);
+                    }
+                });
+                isPrivacyUnlocked = true;
+                $("#privacy-badge").addClass("is-unlocked").find(".pb-icon").text("🔓");
+                $("#privacy-badge .pb-text").text("已解鎖・上鎖");
+                if (saveSession) {
+                    try { sessionStorage.setItem(PRIVACY_SESSION_KEY, pwd); } catch (err) { }
+                }
+                return true;
+            }
+
+            function lockPrivacy() {
+                try { sessionStorage.removeItem(PRIVACY_SESSION_KEY); } catch (err) { }
+                $(".privacy-slot").each(function () {
+                    var k = $(this).data("private-key");
+                    if (LOCKED_TEMPLATES[k] !== undefined) {
+                        $(this).html(LOCKED_TEMPLATES[k]);
+                    }
+                });
+                if ($("#image-modal").hasClass("is-active")) closeModal();
+                isPrivacyUnlocked = false;
+                $("#privacy-badge").removeClass("is-unlocked").find(".pb-icon").text("🔒");
+                $("#privacy-badge .pb-text").text("隱私鎖定");
+            }
+
+            function openPrivacyModal() {
+                $("#privacy-error").text("");
+                $("#privacy-pwd-input").removeClass("is-error").val("");
+                $("#privacy-modal").addClass("is-active").attr("aria-hidden", "false");
+                $("body").css("overflow", "hidden");
+                setTimeout(function () { $("#privacy-pwd-input").focus(); }, 120);
+            }
+
+            function closePrivacyModal() {
+                $("#privacy-modal").removeClass("is-active").attr("aria-hidden", "true");
+                if (!$("#image-modal").hasClass("is-active")) {
+                    $("body").css("overflow", "");
+                }
+            }
+
+            $(document).on("click", ".js-unlock-privacy", function (e) {
+                e.preventDefault();
+                openPrivacyModal();
+            });
+
+            $("#privacy-badge").on("click", function () {
+                if (isPrivacyUnlocked) {
+                    lockPrivacy();
+                } else {
+                    openPrivacyModal();
+                }
+            });
+
+            $("#privacy-form").on("submit", function (e) {
+                e.preventDefault();
+                var val = $.trim($("#privacy-pwd-input").val());
+                if (unlockPrivacy(val, true)) {
+                    closePrivacyModal();
+                } else {
+                    $("#privacy-error").text("❌ 密碼錯誤，請再試一次");
+                    var $inp = $("#privacy-pwd-input");
+                    $inp.removeClass("is-error");
+                    if ($inp[0]) void $inp[0].offsetWidth;
+                    $inp.addClass("is-error").focus().select();
+                }
+            });
+
+            $("#close-privacy-modal, #cancel-privacy-modal").on("click", function (e) {
+                e.preventDefault();
+                closePrivacyModal();
+            });
+
+            $("#privacy-modal").on("click", function (e) {
+                if ($(e.target).is("#privacy-modal")) closePrivacyModal();
+            });
+
+            try {
+                var savedPrivacyKey = sessionStorage.getItem(PRIVACY_SESSION_KEY);
+                if (savedPrivacyKey) unlockPrivacy(savedPrivacyKey, false);
+            } catch (err) { }
 
             // ---------- 卡片摺疊 ----------
             function setCard($card, open) {
@@ -2375,7 +2719,10 @@
             });
 
             $(document).on("keydown", function (e) {
-                if (e.key === "Escape" && $("#image-modal").hasClass("is-active")) closeModal();
+                if (e.key === "Escape") {
+                    if ($("#privacy-modal").hasClass("is-active")) closePrivacyModal();
+                    if ($("#image-modal").hasClass("is-active")) closeModal();
+                }
             });
         });
     </script>
