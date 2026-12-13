@@ -473,6 +473,97 @@
             color: #465369;
             line-height: 1.65;
         }
+        .pay-bar {
+            margin-top: 6px;
+            background: #fff;
+            border: 1.5px solid #e1ecff;
+            border-radius: 12px;
+            padding: 7px 10px;
+            font-size: .82rem;
+            line-height: 1.55;
+            color: #465369;
+        }
+        .pay-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 5px;
+        }
+        .pay-fare {
+            font-weight: 900;
+            color: var(--primary);
+            background: #eef4ff;
+            padding: 1px 8px;
+            border-radius: 999px;
+            font-size: .78rem;
+            white-space: nowrap;
+        }
+        .pay-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            font-size: .73rem;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .pay-pill.ok { background: #e3f9ef; color: #0f7a4a; border: 1px solid #b3ebd1; }
+        .pay-pill.warn { background: #fff4dd; color: #9c5b00; border: 1px solid #ffe0a3; }
+        .pay-pill.no { background: #ffe8ec; color: #be2543; border: 1px solid #ffc6d1; }
+        .pay-rec {
+            margin-top: 4px;
+            font-size: .8rem;
+            color: #3657b0;
+        }
+        .pay-rec b { color: #e84a6f; }
+        .transit-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .transit-card {
+            background: #fbfdff;
+            border: 1.5px solid #e4ecfa;
+            border-radius: 14px;
+            padding: 10px 12px;
+        }
+        .transit-card .tc-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 5px;
+        }
+        .transit-card .tc-name { font-weight: 700; font-size: .92rem; color: var(--primary); }
+        .transit-card .tc-day {
+            font-size: .72rem;
+            font-weight: 700;
+            background: #eef4ff;
+            color: #4669b8;
+            padding: 1px 7px;
+            border-radius: 999px;
+        }
+        .transit-jump {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: linear-gradient(135deg, #eef6ff, #fff3f7);
+            border: 1.5px solid #d5e5ff;
+            border-radius: 16px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            font-size: .88rem;
+            font-weight: 700;
+            color: var(--primary);
+            box-shadow: 0 3px 10px rgba(91, 142, 244, .08);
+            text-decoration: none;
+        }
+        .transit-jump:hover { text-decoration: none; border-color: #aac8ff; }
+        .transit-jump span:last-child { color: var(--accent-dark); font-size: .82rem; white-space: nowrap; }
         .tag {
             display: inline-block;
             background: linear-gradient(135deg, #ff6b8b, #ff8e72);
@@ -1415,6 +1506,7 @@
             .flow { grid-template-columns: repeat(6, 1fr); }
             .tabs { grid-template-columns: repeat(4, 1fr); }
             .plat-matrix { grid-template-columns: 1fr 1fr; }
+            .transit-grid { grid-template-columns: 1fr 1fr; }
             .checklist { grid-template-columns: 1fr 1fr; }
             .drug-fee-list { grid-template-columns: 1fr 1fr; }
             .card-head { padding: 14px 16px; }
@@ -1438,8 +1530,8 @@
             <button type="button" class="update-badge" id="update-badge" title="點擊切換完整更新時間">
                 <span class="ub-dot" aria-hidden="true"></span>
                 <span>🕒</span>
-                <span class="ub-short">更新 <time datetime="2026-12-13T22:53:00+08:00">12/13 22:53</time></span>
-                <span class="ub-full">更新：<time datetime="2026-12-13T22:53:00+08:00">2026/12/13 22:53（台灣時間）</time></span>
+                <span class="ub-short">更新 <time datetime="2026-12-13T23:18:00+08:00">12/13 23:18</time></span>
+                <span class="ub-full">更新：<time datetime="2026-12-13T23:18:00+08:00">2026/12/13 23:18（台灣時間）</time></span>
             </button>
             <div class="snowflakes" aria-hidden="true">
                 <span>❄️</span><span>❅</span><span>✦</span><span>❄️</span><span>❆</span><span>✧</span>
@@ -1491,6 +1583,11 @@
                 </div>
             </div>
 
+            <a class="transit-jump" href="#card-transit-pay" data-goto="card-transit-pay">
+                <span>💳 全行程交通付款方式＆車資總覽（Suica 建議先儲 ¥5,000）</span>
+                <span>查看總表 ➜</span>
+            </a>
+
             <!-- Day 1 -->
             <div class="card" id="day1">
                 <div class="card-head">
@@ -1508,12 +1605,20 @@
                             <div class="tl-title">抵達函館機場 ➜ 飯店入住</div>
                             <p>搭乘帝產巴士接駁專車前往 JR 函館站（約 20 分鐘、¥700），下車步行約 6 分鐘即可抵達飯店。</p>
                             <div class="route">🚌 函館機場 3 號站牌搭「<a href="https://www.hakotaxi.co.jp/shuttlebus/airport-ta.shtml" target="_blank" rel="noopener">函館帝產巴士接駁車（官網時刻表）</a>」直達 JR 函館站前（建議搭 <b>17:35</b> 或 <b>17:45</b> 班次，詳細時刻與付款提醒見下方）。</div>
+                            <div class="pay-bar">
+                                <div class="pay-top"><span class="pay-fare">💴 單程 ¥700</span><span class="pay-pill no">iPhone Suica ❌</span><span class="pay-pill ok">信用卡感應 ✅</span><span class="pay-pill ok">現金 ✅</span></div>
+                                <div class="pay-rec">⭐ 建議：<b>信用卡感應（Apple Pay／實體卡）</b>免找零；若付現請備 ¥1,000 鈔或硬幣（不收 ¥2,000 以上大鈔）。</div>
+                            </div>
                         </div>
                         <div class="tl-item">
                             <span class="tl-time">晚餐</span>
                             <div class="tl-title"><a href="https://www.google.com/maps/search/?api=1&query=函館+幸運小丑漢堡" target="_blank">函館幸運小丑漢堡（幸運ピエロ）</a></div>
                             <p>推薦鄰近海灣的「碼頭末廣店」或「本店」，必點招牌中華雞腿堡。</p>
                             <div class="route">🚋 飯店步行至「市役所前」搭函館市電（往谷地頭／函館 dock 前方向）至「十字街」（約 5 分鐘），出站步行約 5 分鐘。</div>
+                            <div class="pay-bar">
+                                <div class="pay-top"><span class="pay-fare">💴 單程 ¥250（來回 ¥500）</span><span class="pay-pill ok">iPhone Suica ✅</span><span class="pay-pill no">信用卡感應 ❌</span><span class="pay-pill ok">現金 ✅</span></div>
+                                <div class="pay-rec">⭐ 建議：<b>iPhone Suica</b>（中門上車感應、前門下車感應，免抽整理券）。</div>
+                            </div>
                         </div>
                         <div class="tl-item">
                             <span class="tl-time">夜間</span>
@@ -1538,7 +1643,8 @@
                             <h4>💴 票價與付款提醒</h4>
                             <ul>
                                 <li><strong>單程票價：</strong>函館機場 ➜ JR 函館站／海灣區 <strong>¥700</strong>（湯之川溫泉 ¥300）</li>
-                                <li><strong>線上無現金支付：</strong>支援線上購票，下車於檢票口出示手機畫面給司機即可。</li>
+                                <li><strong>✅ 信用卡感應（最推薦）：</strong>車內支援 Visa／JCB／Mastercard／AMEX 等<strong>實體卡或 Apple Pay 感應</strong>，上下車免找零（亦可先線上購電子票）。</li>
+                                <li><strong>❌ 不支援交通系 IC 卡：</strong><strong>iPhone Suica／Kitaca／ICAS nimoca 皆不可用</strong>，切勿誤逼。</li>
                                 <li>⚠️ <strong>大鈔注意：</strong>車上<strong>不收 ¥2,000 以上紙鈔</strong>，付現金請務必於上車前備妥硬幣或 ¥1,000 紙鈔。</li>
                             </ul>
                         </div>
@@ -1575,24 +1681,40 @@
                             <p>湯之川溫泉發祥地，開運祈福與撫摸神兔。</p>
                             <span class="tag">🦑 蝦夷神籤：イカすみくじ（釣烏賊籤）</span>
                             <div class="route">🚋 「函館站前」搭市電（往湯之川）至終點「湯之川」（約 30 分鐘），步行 2 分鐘。</div>
+                            <div class="pay-bar">
+                                <div class="pay-top"><span class="pay-fare">💴 單程 ¥290（今日 4 趟合計 ¥1,100）</span><span class="pay-pill ok">iPhone Suica ✅</span><span class="pay-pill no">信用卡感應 ❌</span><span class="pay-pill ok">現金 ✅</span></div>
+                                <div class="pay-rec">⭐ 建議：今日搭 4 趟推薦買<b>「市電 1 日券 ¥800」</b>（飯店／車上付現或手機 DohNa!! 刷卡）省 ¥300；不買券則直接刷 <b>iPhone Suica</b>。</div>
+                            </div>
                         </div>
                         <div class="tl-item">
                             <span class="tl-time">中午</span>
                             <div class="tl-title"><a href="https://www.google.com/maps/search/?api=1&query=函館五稜郭公園" target="_blank">五稜郭公園＋五稜郭塔</a></div>
                             <p>登塔俯瞰冬季限定的白雪星形堡壘。</p>
                             <div class="route">🚋 「湯之川」搭市電至「五稜郭公園前」（約 15 分鐘），步行約 15 分鐘到塔。</div>
+                            <div class="pay-bar">
+                                <div class="pay-top"><span class="pay-fare">💴 單程 ¥270（1 日券免再付）</span><span class="pay-pill ok">iPhone Suica ✅</span><span class="pay-pill no">信用卡感應 ❌</span><span class="pay-pill ok">現金 ✅</span></div>
+                                <div class="pay-rec">⭐ 建議：出示<b>市電 1 日券</b>或直接刷 <b>iPhone Suica</b>。</div>
+                            </div>
                         </div>
                         <div class="tl-item">
                             <span class="tl-time">下午</span>
                             <div class="tl-title">元町異國風情區散步</div>
                             <p>漫步八幡坂、元町羅馬天主教堂等異國風情坡道。</p>
                             <div class="route">🚋 「五稜郭公園前」搭市電至「十字街」（約 25 分鐘），往山坡步行約 10 分鐘。</div>
+                            <div class="pay-bar">
+                                <div class="pay-top"><span class="pay-fare">💴 單程 ¥290（晚間回市役所前 ¥250）</span><span class="pay-pill ok">iPhone Suica ✅</span><span class="pay-pill no">信用卡感應 ❌</span><span class="pay-pill ok">現金 ✅</span></div>
+                                <div class="pay-rec">⭐ 建議：出示<b>市電 1 日券</b>或直接刷 <b>iPhone Suica</b>。</div>
+                            </div>
                         </div>
                         <div class="tl-item">
                             <span class="tl-time">傍晚～夜間</span>
                             <div class="tl-title"><a href="https://www.google.com/maps/search/?api=1&query=函館山纜車" target="_blank">函館山纜車看夜景</a></div>
                             <p>冬季約 16:00 日落，建議提早上山，捕捉日落與雙海灣百萬夜景。</p>
                             <div class="route">🚶 從元町教堂群沿斜坡往上步行約 10 分鐘到「山麓站」。</div>
+                            <div class="pay-bar">
+                                <div class="pay-top"><span class="pay-fare">💴 纜車往復 ¥1,800（單程 ¥1,200）</span><span class="pay-pill ok">iPhone Suica ✅</span><span class="pay-pill warn">信用卡 ⚠️ 窗口刷卡</span><span class="pay-pill ok">現金 ✅</span></div>
+                                <div class="pay-rec">⭐ 建議：確認無起霧後於售票處／機台用<b>信用卡或 iPhone Suica</b>購票（閘門不支援信用卡直接感應）。</div>
+                            </div>
                             <div class="tip-box">🌫️ 山頂易起大霧，出發前先看即時影像；天氣不佳可改其他夜景行程。</div>
                         </div>
                     </div>
@@ -1626,6 +1748,10 @@
                             <p>退房後出發，沿途欣賞內浦灣海景與雪景（大人 2 人・指定座席）。</p>
                             <div class="route">📍 函館（10:05 發）➜ 札幌（14:01 到，車程約 3 小時 56 分）<br>
                             ℹ️ 不需要註冊 IC 卡（建議 12/14 或 12/15 提前於 JR 函館站指定席售票機取票，並備妥原刷卡實體信用卡）。</div>
+                            <div class="pay-bar">
+                                <div class="pay-top"><span class="pay-fare">💴 已預訂指定席（參考約 ¥9,440/人）</span><span class="pay-pill no">iPhone Suica ❌ 跨區不適用</span><span class="pay-pill ok">信用卡 ✅ 已預付</span></div>
+                                <div class="pay-rec">⭐ 建議：免現場付款，憑<b>原刷卡實體信用卡＋QR 碼</b>提前於售票機領紙本車票。</div>
+                            </div>
                             <div class="privacy-slot" data-private-key="jr">
                                 <div class="privacy-lock">
                                     <div class="pl-info">🔒 JR 訂票憑證與 QR 碼已上鎖<span class="pl-sub">含預訂編號、座位資訊、取票 QR 碼與訂票代碼</span></div>
@@ -1637,13 +1763,21 @@
                             <span class="tl-time">14:15 飯店寄放行李</span>
                             <div class="tl-title">搭計程車先至 <a href="https://www.google.com/maps/search/?api=1&query=Tmark+City+Hotel+Sapporo+Odori" target="_blank">Tmark City Hotel Sapporo Odori</a> 放行李</div>
                             <p>抵達 JR 札幌站後直接搭計程車前往飯店寄放行李（免在雪地拖行李走地下道轉乘），預計 14:30 前完成寄放，輕裝直奔白色戀人公園（入住時間 15:00 起，晚上逛完直接回飯店 Check-in 即可）。</p>
-                            <div class="route">🚕 JR 札幌站南口搭計程車直達飯店約 7 分鐘（約 ¥800–¥1,000；若改搭地鐵至「大通站」出站需再步行約 7 分鐘）。</div>
+                            <div class="route">🚕 JR 札幌站南口搭計程車直達飯店約 7 分鐘（若改搭地鐵至「大通站」單程 ¥210，出站需再步行約 7 分鐘）。</div>
+                            <div class="pay-bar">
+                                <div class="pay-top"><span class="pay-fare">💴 計程車約 ¥900–¥1,200（含冬季 2 成加成）</span><span class="pay-pill warn">iPhone Suica ⚠️ 部分車輛</span><span class="pay-pill warn">信用卡 ⚠️ 多數可</span><span class="pay-pill ok">現金 ✅</span></div>
+                                <div class="pay-rec">⭐ 建議：用<b>信用卡（感應／插卡）</b>或 <b>GO App 叫車綁卡</b>；現金亦建議備妥 ¥1,500（非每台都支援 Suica）。</div>
+                            </div>
                         </div>
                         <div class="tl-item">
                             <span class="tl-time">15:10–18:00 下午～點燈</span>
                             <div class="tl-title"><a href="https://www.google.com/maps/search/?api=1&query=北海道白色戀人公園" target="_blank">白色戀人公園</a>（50 週年冬季點燈 ✨）</div>
                             <p>專心玩遍改裝後的付費工廠區，記得製作<strong>訂製磁鐵／原創餅乾盒</strong>（約需等 20–30 分鐘），接著欣賞 16:00 點亮的夢幻冬季點燈（攻略見下方）。</p>
                             <div class="route">🚇 從飯店步行約 6–7 分鐘至地鐵東西線「西11丁目站」（或「大通站」），免轉車直達終點「宮之澤站」（約 16 分鐘），2 號出口步行約 7–10 分鐘。</div>
+                            <div class="pay-bar">
+                                <div class="pay-top"><span class="pay-fare">💴 單程 ¥290（來回 ¥580）</span><span class="pay-pill ok">iPhone Suica ✅</span><span class="pay-pill ok">信用卡感應 ✅</span><span class="pay-pill ok">現金 ✅</span></div>
+                                <div class="pay-rec">⭐ 建議：<b>iPhone Suica</b>一秒進站最快（札幌地鐵全站亦支援<b>信用卡感應</b>，同卡平日上限 ¥830 自動封頂）。</div>
+                            </div>
                             <div class="tip-box">✨ <strong>2026/12 冬季點燈營業：</strong>整體 10:00–19:00；付費工廠區<strong>最後入場 16:30</strong>；戶外庭園點燈 <strong>16:00–19:00</strong>，約 15:10 入場節奏最剛好！</div>
                         </div>
                         <div class="tl-item">
@@ -1651,6 +1785,10 @@
                             <div class="tl-title">札幌特色湯咖哩</div>
                             <p>看完點燈回市區，冬夜來一碗辛香濃郁、辣度可調的湯咖哩暖胃（如 GARAKU 或 Suage+），餐後直接步行回飯店辦理入住休息。</p>
                             <div class="route">🚇 「宮之澤站」搭東西線回「大通站」或轉南北線至「薄野站」，名店多在出站步行 5–10 分鐘內。</div>
+                            <div class="pay-bar">
+                                <div class="pay-top"><span class="pay-fare">💴 回程 ¥290（大通↔薄野 ¥210）</span><span class="pay-pill ok">iPhone Suica ✅</span><span class="pay-pill ok">信用卡感應 ✅</span><span class="pay-pill ok">現金 ✅</span></div>
+                                <div class="pay-rec">⭐ 建議：沿用去程相同方式（<b>iPhone Suica</b> 或同一張<b>信用卡感應</b>）。</div>
+                            </div>
                         </div>
                     </div>
 
@@ -1713,6 +1851,10 @@
                             <p>小樽總鎮守，社務所 09:00 開門，早晨人少好拍巨大鳥居與紅燈籠參道。</p>
                             <span class="tag">🐟 蝦夷神籤：日進月歩みくじ（釣鯡魚籤）</span>
                             <div class="route">🚆 08:45 左右從札幌站搭 JR 快速 Airport（往小樽）至「南小樽」（約 32 分鐘），步行 8–10 分鐘。</div>
+                            <div class="pay-bar">
+                                <div class="pay-top"><span class="pay-fare">💴 地鐵 ¥210 ＋ JR 單程 ¥800</span><span class="pay-pill ok">iPhone Suica ✅</span><span class="pay-pill no">JR 信用卡感應 ❌</span><span class="pay-pill ok">現金 ✅</span></div>
+                                <div class="pay-rec">⭐ 建議：全程用<b>iPhone Suica</b>直接逼進出站最快（JR 改札機不可感應信用卡，售票機買紙票才可刷卡）。</div>
+                            </div>
                         </div>
                         <div class="tl-item">
                             <span class="tl-time">11:00–12:30 重頭戲・水族館</span>
@@ -1720,6 +1862,10 @@
                             <p>冬季營業（10:00–16:00），近距離看巴布亞企鵝搖擺走過雪地！推薦接續觀看海豚表演＋第一場企鵝散步。</p>
                             <span class="tag">🐧 企鵝雪中散步：11:30～11:40（另有 12:40／13:30／14:40）</span>
                             <div class="route">🚆 南小樽搭 JR 1 站（約 3 分鐘）至「JR 小樽站」➜ 站前 3 號站牌搭中央巴士 <b>[10] 水族館線 10:40 發</b>（約 20 分鐘直達，11:00 剛好進館看海豚秀 11:00–11:20 ➜ 11:30 企鵝散步）。<br>🚌 回程搭 <b>12:32 [11]</b>（或看完 12:40 第二場改搭 <b>13:06 [10]</b>）回 JR 小樽站。</div>
+                            <div class="pay-bar">
+                                <div class="pay-top"><span class="pay-fare">💴 JR ¥210 ＋ 巴士單程 ¥240（來回 ¥480）</span><span class="pay-pill ok">iPhone Suica ✅</span><span class="pay-pill no">信用卡感應 ❌</span><span class="pay-pill ok">現金 ✅</span></div>
+                                <div class="pay-rec">⭐ 建議：<b>iPhone Suica</b>（公車後門上車感應、前門下車感應免找零；只來回水族館 ¥480 不用買 ¥800 巴士一日券）。</div>
+                            </div>
                             <div class="tip-box">❄️ 12/12 起進入冬季營業（成人 ¥1,300，戶外海獸公園關閉），散步會依天候與企鵝狀況微調。</div>
                         </div>
                         <div class="tl-item">
@@ -1744,6 +1890,10 @@
                             <div class="tl-title">小樽運河瓦斯燈夜景（／可選 <a href="https://www.google.com/maps/search/?api=1&query=小樽天狗山" target="_blank">天狗山</a>夜景）</div>
                             <p>12 月約 16:00 天黑，沿運河散步回小樽站欣賞 63 座瓦斯燈點亮後的浪漫雪景；若體力充足可再上天狗山（《First Love 初戀》取景地），隨後搭 JR 回札幌。</p>
                             <div class="route">🚌 若去天狗山：小樽站前 3 號站牌搭中央巴士「天狗山線（9 號）」至終點，約 17 分鐘。</div>
+                            <div class="pay-bar">
+                                <div class="pay-top"><span class="pay-fare">💴 JR 回札幌 ¥800（加天狗山：巴士來回 ¥480＋冬季纜車往復 ¥2,000）</span><span class="pay-pill ok">iPhone Suica ✅</span><span class="pay-pill no">車上信用卡感應 ❌</span><span class="pay-pill ok">現金 ✅</span></div>
+                                <div class="pay-rec">⭐ 建議：JR 與公車刷<b>iPhone Suica</b>（若去水族館又去天狗山搭滿 4 趟公車 ¥960，可買<b>小樽巴士 1 日券 ¥800</b>）；纜車於售票處刷卡或 Suica。</div>
+                            </div>
                             <div class="tip-box">💡 白天團客多，傍晚點燈至入夜人潮適中、雪景最出片！</div>
                         </div>
                     </div>
@@ -1795,6 +1945,10 @@
                             <span class="tl-time">09:30 去程出發</span>
                             <div class="tl-title">富良野・美瑛冬季點燈一日遊（Klook）</div>
                             <p>大通地鐵站 31 號出口集合出發（請提前 10 分鐘抵達，尋找持 Klook 標誌導遊）。</p>
+                            <div class="pay-bar">
+                                <div class="pay-top"><span class="pay-fare">💴 一日遊專車已預付</span><span class="pay-pill ok">Klook 憑證 ✅ 免現場付車資</span><span class="pay-pill ok">現金 ✅ 午餐／小吃</span></div>
+                                <div class="pay-rec">⭐ 建議：從飯店步行約 7 分鐘即可抵達集合點，出示 Klook QR 憑證上車；美瑛站前用餐與伴手禮建議備妥日圓現金。</div>
+                            </div>
                             <div class="privacy-slot" data-private-key="klook">
                                 <div class="privacy-lock">
                                     <div class="pl-info">🔒 Klook 憑證圖片與訂單已上鎖<span class="pl-sub">含訂單編號、憑證號、乘車 QR 碼與完整憑證圖片</span></div>
@@ -1859,6 +2013,10 @@
                             <div class="tl-title">Tmark City Hotel Sapporo Odori 睡飽退房，直奔新千歲機場</div>
                             <p>悠閒整理行李後直接前往機場（最晚 11:00 退房，建議 09:30–10:00 出發），把充裕時間全留給新千歲機場逛街血拚、吃午餐與出境退稅。</p>
                             <div class="route">🚆 飯店步行至「大通站」搭地鐵（或計程車約 7 分鐘）至 JR 札幌站，轉乘「JR 快速 Airport」約 37 分鐘直達「新千歲機場站」。</div>
+                            <div class="pay-bar">
+                                <div class="pay-top"><span class="pay-fare">💴 地鐵 ¥210（或計程車約 ¥900–¥1,200）＋ JR 自由席 ¥1,230（u-Seat ＋¥840）</span><span class="pay-pill ok">iPhone Suica ✅</span><span class="pay-pill warn">信用卡感應 ⚠️ 僅地鐵可</span><span class="pay-pill ok">現金 ✅</span></div>
+                                <div class="pay-rec">⭐ 建議：地鐵＋JR 自由席皆用<b>iPhone Suica</b>直接逼最快（先確認餘額 ≥ ¥1,500）；若加購 u-Seat 指定席或搭計程車，改刷信用卡或付現。</div>
+                            </div>
                         </div>
                         <div class="tl-item">
                             <span class="tl-time">上午～中午</span>
@@ -1934,24 +2092,28 @@
                         <div class="name">江別｜<a href="https://www.google.com/maps/search/?api=1&query=錦山天滿宮" target="_blank">錦山天滿宮</a></div>
                         <p>學業與解災祈願，紅磚與花手水名所。<span class="tag">🏭 幸路みくじ（紅磚筒倉籤）</span></p>
                         <div class="route">🚆 JR 札幌站搭函館本線（往江別）至「野幌站」（約 20 分鐘），步行約 10 分鐘。</div>
-                        <div class="when">✅ 適合排在 Day 3 下午或 Day 6 早上</div>
+                        <div class="pay-bar"><div class="pay-top"><span class="pay-fare">💴 單程約 ¥460</span><span class="pay-pill ok">iPhone Suica ✅</span><span class="pay-pill no">信用卡感應 ❌</span><span class="pay-pill ok">現金 ✅</span></div><div class="pay-rec">⭐ 建議：<b>iPhone Suica</b>直接進站。</div></div>
+                        <div class="when">✅ 彈性順遊參考</div>
                     </div>
                     <div class="shrine">
                         <div class="name">苫小牧｜<a href="https://www.google.com/maps/search/?api=1&query=樽前山神社" target="_blank">樽前山神社</a></div>
                         <p>膽振總鎮守，歷史悠久且境內壯觀。<span class="tag">🐚 一念発起みくじ（北寄貝籤）</span></p>
                         <div class="route">🚆/🚌 札幌站搭 JR 特急至「苫小牧站」（約 45 分鐘），轉道南巴士（錦岡線）至「神社前」，或計程車約 10 分鐘。</div>
-                        <div class="when">✅ 鄰近新千歲機場，適合 Day 6 去機場前順遊</div>
+                        <div class="pay-bar"><div class="pay-top"><span class="pay-fare">💴 JR 普通約 ¥1,700（特急約 ¥2,950）＋巴士約 ¥300</span><span class="pay-pill warn">Suica ⚠️ 僅JR普通</span><span class="pay-pill no">信用卡感應 ❌</span><span class="pay-pill ok">現金 ✅</span></div><div class="pay-rec">⭐ 建議：搭特急須先於售票機刷卡／付現買特急券，道南巴士備妥<b>現金</b>。</div></div>
+                        <div class="when">✅ 鄰近新千歲機場，彈性順遊參考</div>
                     </div>
                     <div class="shrine">
                         <div class="name">鹿部｜<a href="https://www.google.com/maps/search/?api=1&query=鹿部稻荷神社" target="_blank">鹿部稻荷神社</a></div>
                         <p>海邊溫泉鄉神社。<span class="tag">🐟 多楽呼みくじ（鱈魚子籤）</span></p>
                         <div class="route">🚆/🚌 JR 函館站搭函館本線（砂原支線）至「鹿部站」，轉函館巴士至「鹿部役場前」。</div>
+                        <div class="pay-bar"><div class="pay-top"><span class="pay-fare">💴 JR 單程約 ¥1,230＋函館巴士</span><span class="pay-pill no">iPhone Suica ❌ 支線不適用</span><span class="pay-pill no">信用卡感應 ❌</span><span class="pay-pill ok">現金 ✅</span></div><div class="pay-rec">⭐ 建議：JR 砂原支線在 IC 區間外，務必先在車站付現／刷卡買<b>紙本車票</b>，巴士備現金。</div></div>
                         <div class="when">✅ 可作為 Day 2 郊區延伸</div>
                     </div>
                     <div class="shrine">
                         <div class="name">岩內｜<a href="https://www.google.com/maps/search/?api=1&query=岩內神社" target="_blank">岩內神社</a></div>
                         <p>開拓歷史神社，俯瞰港灣。<span class="tag">🐟 たら福みくじ（明太魚籤）</span></p>
                         <div class="route">🚌 小樽站前搭中央巴士「岩內線」至「岩內總站」（約 1.5 小時），步行約 15 分鐘。</div>
+                        <div class="pay-bar"><div class="pay-top"><span class="pay-fare">💴 單程約 ¥1,480</span><span class="pay-pill warn">Suica ⚠️ 依車型</span><span class="pay-pill no">信用卡感應 ❌</span><span class="pay-pill ok">現金 ✅</span></div><div class="pay-rec">⭐ 建議：長途郊區線建議備妥<b>現金</b>（上車抽整理券）。</div></div>
                         <div class="when">✅ 可作為 Day 4 小樽深度延伸</div>
                     </div>
                 </div>
@@ -1964,6 +2126,65 @@
         <section class="section" id="sec-notices">
             <div class="section-head">
                 <h2>📌 實用技巧＆避坑指南</h2>
+            </div>
+
+            <div class="card" id="card-transit-pay">
+                <div class="card-head">
+                    <div class="badge emoji">💳</div>
+                    <div class="card-title">
+                        <div class="t">全行程交通付款方式＆車資總覽（點此展開）</div>
+                        <div class="d">iPhone Suica・信用卡感應・現金可用對照＆儲值試算</div>
+                    </div>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="card-body">
+                    <div class="intro" style="margin-top:8px;">
+                        💡 <strong>一圖掌握：iPhone Suica 建議先儲值 ¥5,000／人</strong>（涵蓋函館市電＋札幌地鐵＋小樽 JR／公車＋新千歲機場 JR 約 ¥4,810；若連函館山纜車也刷 Suica 約 ¥6,600，Apple Pay 隨時可再加值）。<br>
+                        ⚠️ <strong>2 大雷區提醒：</strong>① <strong>函館帝產機場巴士不能用 Suica</strong>（改刷信用卡感應／¥700 小鈔）；② <strong>JR 北海道、函館市電、小樽公車不可用信用卡感應過閘</strong>（請直接逼 iPhone Suica）。
+                    </div>
+                    <div class="transit-grid">
+                        <div class="transit-card">
+                            <div class="tc-head"><span class="tc-name">🚌 函館帝產機場巴士</span><span class="tc-day">Day 1</span></div>
+                            <div class="pay-top"><span class="pay-fare">💴 單程 ¥700</span><span class="pay-pill no">Suica ❌</span><span class="pay-pill ok">信用卡感應 ✅</span><span class="pay-pill ok">現金 ✅</span></div>
+                            <div class="pay-rec">⭐ 建議：<b>信用卡感應（Apple Pay／實體卡）</b>；現金不收 ¥2,000 以上大鈔。</div>
+                        </div>
+                        <div class="transit-card">
+                            <div class="tc-head"><span class="tc-name">🚋 函館市電（2025/12 新價）</span><span class="tc-day">Day 1–2</span></div>
+                            <div class="pay-top"><span class="pay-fare">💴 ¥250–¥300／趟（1日券 ¥800）</span><span class="pay-pill ok">Suica ✅</span><span class="pay-pill no">信用卡感應 ❌</span><span class="pay-pill ok">現金 ✅</span></div>
+                            <div class="pay-rec">⭐ 建議：Day 1 刷<b>iPhone Suica</b>；Day 2 搭 4 趟買<b>市電 1 日券 ¥800</b>省 ¥300。</div>
+                        </div>
+                        <div class="transit-card">
+                            <div class="tc-head"><span class="tc-name">🚡 函館山纜車</span><span class="tc-day">Day 2</span></div>
+                            <div class="pay-top"><span class="pay-fare">💴 往復 ¥1,800</span><span class="pay-pill ok">Suica ✅</span><span class="pay-pill warn">信用卡 ⚠️ 窗口刷</span><span class="pay-pill ok">現金 ✅</span></div>
+                            <div class="pay-rec">⭐ 建議：確認沒起霧後，於售票處／機台刷<b>信用卡或 iPhone Suica</b>。</div>
+                        </div>
+                        <div class="transit-card">
+                            <div class="tc-head"><span class="tc-name">🚆 JR 特急北斗 7 號</span><span class="tc-day">Day 3</span></div>
+                            <div class="pay-top"><span class="pay-fare">💴 已預訂（約 ¥9,440/人）</span><span class="pay-pill no">Suica ❌ 跨區</span><span class="pay-pill ok">信用卡 ✅ 已付</span></div>
+                            <div class="pay-rec">⭐ 建議：憑<b>原刷卡實體信用卡＋QR</b>提前於 JR 函館站售票機取紙票。</div>
+                        </div>
+                        <div class="transit-card">
+                            <div class="tc-head"><span class="tc-name">🚕 札幌計程車</span><span class="tc-day">Day 3／6</span></div>
+                            <div class="pay-top"><span class="pay-fare">💴 約 ¥900–¥1,200／趟</span><span class="pay-pill warn">Suica ⚠️ 部分車</span><span class="pay-pill warn">信用卡 ⚠️ 多數可</span><span class="pay-pill ok">現金 ✅</span></div>
+                            <div class="pay-rec">⭐ 建議：含 12 月冬季 2 成加成；用<b>信用卡</b>、<b>GO App</b>或備現金 ¥1,500。</div>
+                        </div>
+                        <div class="transit-card">
+                            <div class="tc-head"><span class="tc-name">🚇 札幌市營地下鐵</span><span class="tc-day">Day 3／4／6</span></div>
+                            <div class="pay-top"><span class="pay-fare">💴 ¥210–¥290／趟</span><span class="pay-pill ok">Suica ✅</span><span class="pay-pill ok">信用卡感應 ✅</span><span class="pay-pill ok">現金 ✅</span></div>
+                            <div class="pay-rec">⭐ 建議：1–2 趟用<b>iPhone Suica</b>最快；同日搭多趟改用同一張<b>信用卡感應</b>（平日上限 ¥830／假日 ¥520 自動封頂）。</div>
+                        </div>
+                        <div class="transit-card">
+                            <div class="tc-head"><span class="tc-name">🚆 JR 札幌↔小樽／新千歲</span><span class="tc-day">Day 4／6</span></div>
+                            <div class="pay-top"><span class="pay-fare">💴 小樽 ¥800・機場 ¥1,230</span><span class="pay-pill ok">Suica ✅</span><span class="pay-pill no">信用卡感應 ❌</span><span class="pay-pill ok">現金 ✅</span></div>
+                            <div class="pay-rec">⭐ 建議：自由席直接逼<b>iPhone Suica</b>（2025/4 已調漲；加購 u-Seat ＋¥840 須售票機刷卡／付現）。</div>
+                        </div>
+                        <div class="transit-card">
+                            <div class="tc-head"><span class="tc-name">🚌 小樽中央巴士（＋Klook專車）</span><span class="tc-day">Day 4／5</span></div>
+                            <div class="pay-top"><span class="pay-fare">💴 巴士 ¥240／趟・Klook 已預付</span><span class="pay-pill ok">Suica ✅</span><span class="pay-pill no">信用卡感應 ❌</span><span class="pay-pill ok">現金 ✅</span></div>
+                            <div class="pay-rec">⭐ 建議：小樽公車用<b>iPhone Suica</b>上下車各感應一次（搭滿 4 趟才買 1 日券 ¥800）；Day 5 一日遊出示 Klook 憑證。</div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div class="card" id="card-notices">
