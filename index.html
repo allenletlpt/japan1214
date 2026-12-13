@@ -715,6 +715,16 @@
         }
         .coupon-off { color: var(--red); font-weight: 900; font-size: .95rem; margin: 2px 0; line-height: 1.4; }
         .coupon-desc { font-size: .84rem; color: #555; line-height: 1.55; }
+        .coupon-tax {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 5px;
+            margin-top: 5px;
+            font-size: .78rem;
+            color: #465369;
+            line-height: 1.45;
+        }
         .coupon-meta { font-size: .78rem; color: var(--muted); margin-top: 4px; }
         .btn-barcode {
             margin-top: auto;
@@ -811,10 +821,9 @@
         .flow-step .s { font-size: .74rem; color: var(--muted); }
         .flow-step .s.r { color: var(--red); font-weight: 700; }
 
-        .tabs { display: flex; gap: 6px; margin: 4px 0 10px; }
+        .tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 4px 0 10px; }
         .tab-btn {
-            flex: 1;
-            padding: 9px 2px;
+            padding: 9px 4px;
             border: 1.5px solid #dfe9fc;
             background: #fff;
             border-radius: 14px;
@@ -827,9 +836,10 @@
             transition: all .2s;
         }
         .tab-btn small { display: block; font-size: .72rem; font-weight: 500; opacity: .88; }
-        .tab-btn.active[data-tab="jp"] { background: linear-gradient(135deg, #ff5e7e, #e84363); border-color: transparent; color: #fff; box-shadow: 0 4px 10px rgba(232, 67, 99, .26); }
         .tab-btn.active[data-tab="jt"] { background: linear-gradient(135deg, #4facfe, #2f80ed); border-color: transparent; color: #fff; box-shadow: 0 4px 10px rgba(47, 128, 237, .26); }
         .tab-btn.active[data-tab="gb"] { background: linear-gradient(135deg, #2b5876, #4e4376); border-color: transparent; color: #fff; box-shadow: 0 4px 10px rgba(78, 67, 118, .26); }
+        .tab-btn.active[data-tab="jp"] { background: linear-gradient(135deg, #ff5e7e, #e84363); border-color: transparent; color: #fff; box-shadow: 0 4px 10px rgba(232, 67, 99, .26); }
+        .tab-btn.active[data-tab="pie"] { background: linear-gradient(135deg, #12b886, #099268); border-color: transparent; color: #fff; box-shadow: 0 4px 10px rgba(9, 146, 104, .26); }
         .tab-pane {
             display: none;
             background: #fff;
@@ -851,6 +861,50 @@
             margin-top: 8px;
         }
         .tab-pane .note.blue { background: #f2f8ff; border-left-color: #3b82f6; }
+        .tab-pane .note.green { background: #edfbf4; border-left-color: var(--green); }
+
+        .plat-matrix {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .plat-card {
+            background: #fff;
+            border: 1.5px solid #e4ecfa;
+            border-radius: 14px;
+            padding: 10px 12px;
+            box-shadow: 0 3px 8px rgba(91, 142, 244, .06);
+            cursor: pointer;
+            transition: border-color .2s, transform .15s, box-shadow .2s;
+        }
+        .plat-card:hover { border-color: #b7d0ff; box-shadow: 0 5px 12px rgba(91, 142, 244, .12); }
+        .plat-card:active { transform: scale(.99); }
+        .plat-card-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 5px;
+        }
+        .plat-card-desc {
+            font-size: .84rem;
+            color: #465369;
+            line-height: 1.55;
+            margin: 0;
+        }
+        .reg-badge {
+            display: inline-block;
+            font-size: .74rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .reg-badge.free { background: #d4f7e5; color: #137a4b; }
+        .reg-badge.warn { background: #fff1d6; color: #a15c00; }
+        .reg-badge.stop { background: #ffe4e8; color: #c42343; }
 
         .fee-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
         .fee {
@@ -909,6 +963,8 @@
         .df-plat.jt { background: #fff0e0; color: #b55400; border: 1px solid #ffd5a8; }
         .df-plat.gb { background: #e3f0ff; color: #1a56b0; border: 1px solid #bcd8ff; }
         .df-plat.jp { background: #eef0ff; color: #4a3fb5; border: 1px solid #cfd3ff; }
+        .df-plat.pie { background: #e3f9ef; color: #0c7a53; border: 1px solid #aee8cf; }
+        .df-plat.ocean { background: #e6f7fa; color: #0b6e82; border: 1px solid #b2e4ee; }
         .df-pct {
             flex-shrink: 0;
             font-weight: 900;
@@ -1357,6 +1413,8 @@
             .coupon-list { grid-template-columns: 1fr 1fr; }
             .coupon-thumb { flex-basis: 104px; height: 104px; }
             .flow { grid-template-columns: repeat(6, 1fr); }
+            .tabs { grid-template-columns: repeat(4, 1fr); }
+            .plat-matrix { grid-template-columns: 1fr 1fr; }
             .checklist { grid-template-columns: 1fr 1fr; }
             .drug-fee-list { grid-template-columns: 1fr 1fr; }
             .card-head { padding: 14px 16px; }
@@ -1380,8 +1438,8 @@
             <button type="button" class="update-badge" id="update-badge" title="點擊切換完整更新時間">
                 <span class="ub-dot" aria-hidden="true"></span>
                 <span>🕒</span>
-                <span class="ub-short">更新 <time datetime="2026-12-10T18:03:00+08:00">12/10 18:03</time></span>
-                <span class="ub-full">更新：<time datetime="2026-12-10T18:03:00+08:00">2026/12/10 18:03（台灣時間）</time></span>
+                <span class="ub-short">更新 <time datetime="2026-12-13T13:21:00+08:00">12/13 13:21</time></span>
+                <span class="ub-full">更新：<time datetime="2026-12-13T13:21:00+08:00">2026/12/13 13:21（台灣時間）</time></span>
             </button>
             <div class="snowflakes" aria-hidden="true">
                 <span>❄️</span><span>❅</span><span>✦</span><span>❄️</span><span>❆</span><span>✧</span>
@@ -1816,8 +1874,8 @@
                             <div class="tl-title">中華航空 CI 0131 返台（14:40–18:15）</div>
                             <p>新千歲（札幌）第 1 航廈國際線報到出發 ➜ 抵達桃園機場第 2 航廈。</p>
                             <div class="tip-box">💴 <strong>新千歲退稅動線：</strong><br>
-                            ① <strong>託運前（國際線 3F）：</strong>帶免稅商品至<strong>實體審查機台</strong>完成退稅資格審查。<br>
-                            ② <strong>安檢後（69 號登機門旁）：</strong>退現金機台僅 <strong>CASH JAPAN</strong> 一處；走線上退卡者依平台通知退款。詳見 <a href="#sec-taxrefund" data-goto="sec-taxrefund">退稅攻略</a>。</div>
+                            ① <strong>託運前（國際線 3F）：</strong>帶免稅商品刷<strong>實體審查機台</strong>，或連專用 Wi-Fi <code>Customs_WiFi_For_TaxRefund</code> 用 Visit Japan Web 完成海關確認（亮綠燈再託運）。<br>
+                            ② <strong>安檢後（69 號登機門旁）：</strong>退現金僅 <strong>CASH JAPAN</strong> 一處（支援 J-TaxRefund／Global Blue／JPrefund；<strong>PIE VAT／Ocean 須線上退款</strong>）。詳見 <a href="#sec-taxrefund" data-goto="sec-taxrefund">退稅攻略</a>。</div>
                         </div>
                     </div>
                 </div>
@@ -2006,8 +2064,8 @@
             </div>
 
             <div class="info-bar">
-                🎉 結帳前出示<strong>護照＋優惠券條碼</strong>，可同時享「免稅 10% ＋ 額外 3%～8% 折扣」。<br>
-                💡 點縮圖或「出示條碼」可放大；螢幕調最亮掃碼更順。
+                🎉 結帳前出示<strong>護照＋優惠券條碼</strong>，可同時享「免稅 10% ＋ 額外 3%～8% 折扣」（新制為結帳先折價付含稅額、離境後退稅）。<br>
+                🏷️ 各店已標註<strong>所屬退稅平台與領現規則</strong>，點縮圖或「出示條碼」可放大；詳細操作見 <a href="#sec-taxrefund" data-goto="sec-taxrefund">日本退稅攻略</a>。
             </div>
 
             <div class="filter-bar">
@@ -2026,7 +2084,8 @@
                         <div class="coupon-name">札幌藥妝（サツドラ）<span class="coupon-cat">藥妝</span></div>
                         <div class="coupon-off">免稅 10% ＋ 5%～7% OFF</div>
                         <div class="coupon-desc">免稅直接享 <strong>5% OFF</strong>（代碼 930155）；未稅滿 <strong>¥38,888</strong> 以上享 <strong>7% OFF</strong>（代碼 650214）。結帳前出示護照與條碼，不可與他券併用。</div>
-                        <div class="coupon-meta">北海道連鎖・J-TaxRefund 免手續費・<a href="https://satudora-taxfree.jp/no-cp/zh-TW.html" target="_blank" rel="noopener">免稅對應門市查詢</a></div>
+                        <div class="coupon-tax"><span class="df-plat jt">J-TaxRefund</span><span>店家 0% 免手續費・機場可免註冊領現</span></div>
+                        <div class="coupon-meta">北海道連鎖・<a href="https://satudora-taxfree.jp/no-cp/zh-TW.html" target="_blank" rel="noopener">免稅對應門市查詢</a></div>
                         <button type="button" class="btn-barcode js-zoom" data-src="img/satudora_coupon.jpg" data-title="札幌藥妝（サツドラ）特別優惠券（最高 10% 免稅＋7% OFF）">📱 出示條碼</button>
                     </div>
                 </div>
@@ -2036,7 +2095,8 @@
                         <div class="coupon-name">唐吉訶德<span class="coupon-cat">藥妝/百貨</span></div>
                         <div class="coupon-off">免稅 ＋ 5%～7% OFF</div>
                         <div class="coupon-desc">未稅滿 ¥10,000 折 5%；滿 ¥30,000 折 7%。掃圖中 QR 點 Discount Coupon 產生動態條碼。</div>
-                        <div class="coupon-meta">深夜營業・伴手禮齊全・退稅免手續費</div>
+                        <div class="coupon-tax"><span class="df-plat jt">J-TaxRefund</span><span>店家 0% 免手續費・機場可免註冊領現</span></div>
+                        <div class="coupon-meta">深夜營業・伴手禮齊全</div>
                         <button type="button" class="btn-barcode js-zoom" data-src="img/1792034927714.jpg" data-title="唐吉訶德 優惠券領取步驟與條碼">📱 查看掃碼步驟</button>
                     </div>
                 </div>
@@ -2047,6 +2107,7 @@
                         <div class="coupon-name">SUGI 杉藥局<span class="coupon-cat">藥妝</span></div>
                         <div class="coupon-off">免稅 ＋ 最高 8% OFF</div>
                         <div class="coupon-desc">滿 ¥1–3 萬折 4%；¥3–5 萬折 6%；¥5 萬以上折 8%。</div>
+                        <div class="coupon-tax"><span class="df-plat gb">Global Blue</span><span>店家 0% 免手續費・退卡選 JCB／可機場領現</span></div>
                         <div class="coupon-meta">至 2027/02/28・全國 800 家</div>
                         <button type="button" class="btn-barcode js-zoom" data-src="img/1792034865178.jpg" data-title="SUGI 杉藥局 優惠券（最高 18% OFF）">📱 出示條碼</button>
                     </div>
@@ -2058,6 +2119,7 @@
                         <div class="coupon-name">尚都樂客 Sundrug<span class="coupon-cat">藥妝</span></div>
                         <div class="coupon-off">免稅 ＋ 最高 7% OFF</div>
                         <div class="coupon-desc">未稅滿 ¥1–3 萬折 3%；¥3–5 萬折 5%；¥5 萬以上折 7%。</div>
+                        <div class="coupon-tax"><span class="df-plat jt">J-TaxRefund</span><span>店家 0% 免手續費・機場可免註冊領現</span></div>
                         <div class="coupon-meta">至 2026/12/31・サンドラッグ</div>
                         <button type="button" class="btn-barcode js-zoom" data-src="img/1792034973288.jpg" data-title="尚都樂客 Sundrug 優惠券（最高 17% OFF）">📱 出示條碼</button>
                     </div>
@@ -2069,6 +2131,7 @@
                         <div class="coupon-name">KoKuMiN 國民藥妝<span class="coupon-cat">藥妝</span></div>
                         <div class="coupon-off">免稅 ＋ 5%～8% OFF</div>
                         <div class="coupon-desc">滿 ¥1–3 萬折 5%；¥3 萬以上折 8%。優待識別碼 <strong class="hl">JY20</strong>。</div>
+                        <div class="coupon-tax"><span class="df-plat jp">JPrefund</span><span>手續費 1.25%・領現須先上網註冊勾選</span></div>
                         <div class="coupon-meta">全日本免稅店</div>
                         <button type="button" class="btn-barcode js-zoom" data-src="img/1792034985122.jpg" data-title="KoKuMiN 國民藥妝店 優惠券（JY20）">📱 出示條碼</button>
                     </div>
@@ -2081,7 +2144,8 @@
                         <div class="coupon-name">BicCamera / KOJIMA<span class="coupon-cat">電器</span></div>
                         <div class="coupon-off">免稅 ＋ 最高 7% OFF</div>
                         <div class="coupon-desc">相機/家電/玩具 7%；藥品/化妝品 5%；清酒 3%（獺祭、八海山除外）。</div>
-                        <div class="coupon-meta">至 2026/12/31・退稅免手續費</div>
+                        <div class="coupon-tax"><span class="df-plat jt">J-TaxRefund</span><span>店家 0% 免手續費・機場可免註冊領現</span></div>
+                        <div class="coupon-meta">至 2026/12/31・札幌站前東急百貨內設店</div>
                         <button type="button" class="btn-barcode js-zoom" data-src="img/1792034962262.jpg" data-title="BicCamera / KOJIMA 免稅優惠券">📱 出示條碼</button>
                     </div>
                 </div>
@@ -2092,7 +2156,8 @@
                         <div class="coupon-name">山田電機 YAMADA<span class="coupon-cat">電器</span></div>
                         <div class="coupon-off">免稅 ＋ 7% OFF</div>
                         <div class="coupon-desc">吹風機、保溫杯、刮鬍刀等生活家電皆適用。</div>
-                        <div class="coupon-meta">至 2027/03/31・全日本門市</div>
+                        <div class="coupon-tax"><span class="df-plat ocean">Ocean Tax Refund</span><span>店家 0% 免手續費・僅線上退卡（機場無領現）</span></div>
+                        <div class="coupon-meta">至 2027/03/31・全日本門市（依收據 QR 登錄）</div>
                         <button type="button" class="btn-barcode js-zoom" data-src="img/1792034884015.jpg" data-title="山田電機 YAMADA 免稅優惠券">📱 出示條碼</button>
                     </div>
                 </div>
@@ -2103,7 +2168,8 @@
                         <div class="coupon-name">EDION 愛電王<span class="coupon-cat">電器</span></div>
                         <div class="coupon-off">免稅 ＋ 5%～7% OFF</div>
                         <div class="coupon-desc">家電/相機/手錶 7%；食品/藥品/化妝品 5%。請出示條碼①與②。</div>
-                        <div class="coupon-meta">至 2027/12/31</div>
+                        <div class="coupon-tax"><span class="df-plat gb">Global Blue</span><span>定額 ¥210／筆・退卡選 JCB／可機場領現</span></div>
+                        <div class="coupon-meta">至 2027/12/31・大額購買定額最划算</div>
                         <button type="button" class="btn-barcode js-zoom" data-src="img/1792034951170.jpg" data-title="EDION 愛電王 免稅優惠券">📱 出示條碼</button>
                     </div>
                 </div>
@@ -2114,7 +2180,8 @@
                         <div class="coupon-name">LAOX<span class="coupon-cat">綜合免稅</span></div>
                         <div class="coupon-off">特別優惠 5% OFF</div>
                         <div class="coupon-desc">家電、模型動漫、日本伴手禮適用（部分商品除外）。</div>
-                        <div class="coupon-meta">至 2027/06/30・秋葉原總店</div>
+                        <div class="coupon-tax"><span class="df-plat gb">Global Blue</span><span>退卡選 JCB／可領現（銀座本店設市區領現機）</span></div>
+                        <div class="coupon-meta">至 2027/06/30・秋葉原總店等門市</div>
                         <button type="button" class="btn-barcode js-zoom" data-src="img/1792035045578.jpg" data-title="LAOX 特別優惠券 5% OFF">📱 出示條碼</button>
                     </div>
                 </div>
@@ -2126,7 +2193,8 @@
                         <div class="coupon-name">大丸 / 松坂屋百貨<span class="coupon-cat">百貨</span></div>
                         <div class="coupon-off">5% OFF ＋ 贈美食券</div>
                         <div class="coupon-desc"><strong>JR 札幌站直通大丸札幌店適用！</strong>含稅滿 ¥3,000 享 5% 折扣，購物及退稅時出示護照與條碼。</div>
-                        <div class="coupon-meta">至 2027/08/31・退稅走 Global Blue</div>
+                        <div class="coupon-tax"><span class="df-plat gb">Global Blue</span><span>手續費 2.3%・退卡選 JCB／友都八喜可市區領現</span></div>
+                        <div class="coupon-meta">至 2027/08/31</div>
                         <button type="button" class="btn-barcode js-zoom" data-src="img/1792034938112.jpg" data-title="大丸 / 松坂屋百貨 5% OFF ＋ 美食券">📱 出示條碼</button>
                     </div>
                 </div>
@@ -2137,7 +2205,8 @@
                         <div class="coupon-name">近鐵百貨<span class="coupon-cat">百貨</span></div>
                         <div class="coupon-off">95 折（代碼 Z114-14）</div>
                         <div class="coupon-desc">未稅滿 ¥2,000 享 95 折，退稅時亦請出示此券。</div>
-                        <div class="coupon-meta">至 2027/02/28</div>
+                        <div class="coupon-tax"><span class="df-plat gb">Global Blue</span><span>當日免稅櫃台登錄・退卡選 JCB（依各店費率）</span></div>
+                        <div class="coupon-meta">至 2027/02/28・關西地區分店為主</div>
                         <button type="button" class="btn-barcode js-zoom" data-src="img/1792035055281.jpg" data-title="近鐵百貨 顧客優惠券 95 折（Z114-14）">📱 出示條碼</button>
                     </div>
                 </div>
@@ -2148,6 +2217,7 @@
                         <div class="coupon-name">京王百貨店<span class="coupon-cat">百貨</span></div>
                         <div class="coupon-off">95 折（優待番號 76-232）</div>
                         <div class="coupon-desc">未稅滿 ¥3,000 可用，結帳前出示畫面。</div>
+                        <div class="coupon-tax"><span class="df-plat gb">Global Blue</span><span>2F 櫃台當日登錄・約 1.5%～2.3%・退卡選 JCB</span></div>
                         <div class="coupon-meta">至 2027/03/31・新宿店專用</div>
                         <button type="button" class="btn-barcode js-zoom" data-src="img/1792035030869.jpg" data-title="京王百貨店 新宿店 95 折優惠券">📱 出示條碼</button>
                     </div>
@@ -2160,6 +2230,7 @@
                         <div class="coupon-name">Alpen Group<span class="coupon-cat">運動/滑雪</span></div>
                         <div class="coupon-off">免稅 ＋ 5% OFF</div>
                         <div class="coupon-desc">SPORTS DEPO、GOLF5、Alpen Outdoors，滑雪服、雪靴滿 ¥5,000 適用。</div>
+                        <div class="coupon-tax"><span class="df-plat jp">JPrefund</span><span>Smart Detax 體系・領現須先上網註冊勾選</span></div>
                         <div class="coupon-meta">至 2027/06/30・促銷碼 20000682</div>
                         <button type="button" class="btn-barcode js-zoom" data-src="img/1792034912556.jpg" data-title="Alpen Group 免稅 5% OFF 優惠券">📱 出示條碼</button>
                     </div>
@@ -2176,10 +2247,10 @@
             </div>
 
             <div class="info-bar red">
-                ⚠️ <strong>三大鐵則</strong><br>
-                ① 依店家配合的退稅平台辦理（不能自選）。<br>
-                ② 保留結帳取得的<strong>明細 QR Code＋Transaction ID</strong>。<br>
-                ③ 出境<strong>託運前</strong>至<strong>新千歲國際線 3F 實體審查機台</strong>；領現至安檢後 <strong>69 號登機門旁 CASH JAPAN</strong>。
+                ⚠️ <strong>2026/11 新制三大鐵則（先付後退）</strong><br>
+                ① 結帳先付含稅全額，依店家配合平台辦理（不能自選）；雖取消密封袋與 50 萬上限，但<strong>離境前仍不可在日本境內拆封／食用</strong>（90 天內本人攜出，禁郵寄）。<br>
+                ② 保留結帳明細 <strong>QR Code＋Transaction ID</strong>；退稅信用卡英文姓名須與護照<strong>完全一致</strong>。<br>
+                ③ 出境<strong>託運前</strong>至新千歲國際線 3F 實體機台或連專用 Wi-Fi 用 VJW 完成海關審查（亮綠燈再託運）；領現至安檢後 <strong>69 號登機門旁 CASH JAPAN</strong>。
             </div>
 
             <div class="addr-card">
@@ -2193,70 +2264,118 @@
             </div>
 
             <div class="flow">
-                <div class="flow-step"><span class="n">1</span><span class="e">👤</span><div class="l">註冊帳號</div><div class="s">護照＋地址</div></div>
-                <div class="flow-step"><span class="n">2</span><span class="e">🛒</span><div class="l">購物免稅</div><div class="s">出示護照</div></div>
+                <div class="flow-step"><span class="n">1</span><span class="e">👤</span><div class="l">行前準備</div><div class="s">護照＋地址</div></div>
+                <div class="flow-step"><span class="n">2</span><span class="e">🛒</span><div class="l">購物免稅</div><div class="s">先付含稅價</div></div>
                 <div class="flow-step"><span class="n">3</span><span class="e">📸</span><div class="l">拍 QR/序號</div><div class="s r">保留明細</div></div>
-                <div class="flow-step"><span class="n">4</span><span class="e">💻</span><div class="l">線上登記</div><div class="s">退現免掃碼</div></div>
+                <div class="flow-step"><span class="n">4</span><span class="e">💻</span><div class="l">平台登記</div><div class="s">依平台規則</div></div>
                 <div class="flow-step"><span class="n">5</span><span class="e">🛂</span><div class="l">海關審查</div><div class="s r">3F 託運前</div></div>
                 <div class="flow-step"><span class="n">6</span><span class="e">💰</span><div class="l">領取退款</div><div class="s">JCB／69號門</div></div>
             </div>
 
             <details class="sub">
-                <summary>📋 出發前必備資料（JPrefund／J-TaxRefund）</summary>
+                <summary>📋 出發前必備資料＆各平台可否先註冊？</summary>
                 <div class="sub-body">
                     <ul>
-                        <li><strong>護照</strong>（依英文姓名填寫）、<strong>可收信 Email</strong>、<strong>手機＆網路</strong></li>
-                        <li><strong>台灣英文地址</strong>：直接複製上方地址卡片貼上即可</li>
-                        <li>建議出國前或第一晚在飯店先註冊好 <strong>JPrefund</strong> 與 <strong>J-TaxRefund</strong>；<span class="hl">J-TaxRefund 的「登入 ID」會寄到 Email</span>，記得另外存起來</li>
+                        <li><strong>必備三寶：</strong><strong>護照正本</strong>（收款卡英文姓名須一致）、<strong>可收信 Email</strong>、<strong>台灣英文地址</strong>（複製上方地址卡片；<strong>切勿填日本飯店地址</strong>）。</li>
+                        <li><strong>可出發前先註冊：</strong><code>JPrefund</code>（網頁版）、<code>Global Blue</code>（App）、<code>PIE VAT</code>（App）。</li>
+                        <li><strong>⚠️ 無法出發前完成註冊：</strong><code>J-TaxRefund</code> 須在<strong>日本產生第一筆免稅消費</strong>後，掃描收據 QR Code 才可驗證建立帳號（出國前空手註冊會失敗）；系統寄到信箱的「<strong>登入 ID</strong>」務必另存，一本護照限辦一帳。</li>
+                        <li><strong>手機簡訊／防盜刷：</strong>若打算線上綁卡（J-TaxRefund／JPrefund／PIE VAT），綁卡會輸入安全碼並試刷收 OTP 簡訊；使用純上網 eSIM 記得先開通台灣門號漫遊（收簡訊免費），或開啟網銀 App 推播驗證。</li>
                     </ul>
                 </div>
             </details>
 
-            <div class="small-title">🏢 3 大退稅平台重點</div>
+            <div class="small-title">💵 4 大平台「退現金需不需註冊？」速查 <span style="font-size:.78rem;color:var(--muted);font-weight:normal;">（點卡片切下方詳情）</span></div>
+            <div class="plat-matrix">
+                <div class="plat-card" data-switch-tab="jt">
+                    <div class="plat-card-head">
+                        <span class="df-plat jt">J-TaxRefund</span>
+                        <span class="reg-badge free">✅ 退現免註冊</span>
+                    </div>
+                    <p class="plat-card-desc"><strong>免註冊即可領現</strong>（要查明細／退卡才須註冊）。海關亮綠燈後直接去 CASH JAPAN 刷護照領現；<strong>原本綁過信用卡也會自動改領現</strong>。</p>
+                </div>
+                <div class="plat-card" data-switch-tab="gb">
+                    <div class="plat-card-head">
+                        <span class="df-plat gb">Global Blue</span>
+                        <span class="reg-badge free">✅ 機場免註冊</span>
+                    </div>
+                    <p class="plat-card-desc">海關亮綠燈後憑護照至新千歲等 6 機場 CASH JAPAN 領現（羽田／那霸無）。若於<strong>友都八喜札幌店市區先領現</strong>，須登記 VISA／Master 擔保。</p>
+                </div>
+                <div class="plat-card" data-switch-tab="jp">
+                    <div class="plat-card-head">
+                        <span class="df-plat jp">JPrefund</span>
+                        <span class="reg-badge warn">⚠️ 須先上網註冊＋勾選</span>
+                    </div>
+                    <p class="plat-card-desc">結帳後<strong>必須掃收據 QR 註冊認領，並手動勾選「在機場退現金」</strong>；完全沒登記，機場機台不知道退款方式會<strong>無法出鈔</strong>！</p>
+                </div>
+                <div class="plat-card" data-switch-tab="pie">
+                    <div class="plat-card-head">
+                        <span class="df-plat pie">PIE VAT</span>
+                        <span class="reg-badge stop">🚫 日本機場無領現</span>
+                    </div>
+                    <p class="plat-card-desc"><strong>須於購物當天用 App（或商場機台）上傳收據登記</strong>；日本機場 CASH JAPAN／Self Tax Refund <strong>皆不支援</strong>，僅能線上退卡／PayPal／電支。</p>
+                </div>
+            </div>
+            <p style="font-size:.8rem;color:var(--muted);margin:-2px 2px 10px;">※ 另註：山田電機（YAMADA）配合之 <span class="df-plat ocean">Ocean Tax Refund</span> 同樣<strong>不支援機場領現</strong>，結帳掃收據 QR 線上退卡／帳戶（店家 0% 免手續費）。</p>
+
+            <div class="small-title">🏢 4 大退稅平台完整攻略</div>
             <div class="tabs">
-                <button type="button" class="tab-btn active" data-tab="jp">JPrefund<small>連鎖/服飾</small></button>
-                <button type="button" class="tab-btn" data-tab="jt">J-TaxRefund<small>札幌藥妝/Outlet</small></button>
-                <button type="button" class="tab-btn" data-tab="gb">Global Blue<small>百貨/友都八喜</small></button>
+                <button type="button" class="tab-btn active" data-tab="jt">J-TaxRefund<small>唐吉/Bic/札幌藥妝</small></button>
+                <button type="button" class="tab-btn" data-tab="gb">Global Blue<small>大丸/愛電王/SUGI</small></button>
+                <button type="button" class="tab-btn" data-tab="jp">JPrefund<small>Alpen/國民/3COINS</small></button>
+                <button type="button" class="tab-btn" data-tab="pie">PIE VAT<small>三井Outlet/Montbell</small></button>
             </div>
 
-            <div class="tab-pane active" id="tab-jp">
-                🌐 <a href="https://jprefund.com" target="_blank"><strong>jprefund.com</strong></a><br>
-                <span style="font-size:.86rem;color:var(--muted);">配合店家：Welcia 藥妝、國民 KoKuMiN、3COINS、連鎖服飾等</span>
+            <div class="tab-pane active" id="tab-jt">
+                🌐 <a href="https://j-taxrefund.com" target="_blank" rel="noopener"><strong>j-taxrefund.com</strong></a>（純網頁，<strong>無官方 App</strong>，App Store 同名 App 非官方勿下載）<br>
+                <span style="font-size:.86rem;color:var(--muted);">配合店家：<strong>唐吉訶德、BicCamera / KOJIMA、札幌藥妝、鶴羽、SUNDRUG、大國</strong>（以上 0%）、松本清（0.33%）、Drug eleven（1%）等</span>
                 <ol>
-                    <li>用 Email 註冊驗證、設密碼，填護照與上方英文地址</li>
-                    <li>結帳拍下螢幕的 <code>Transaction ID</code> 與 QR Code</li>
-                    <li>進「免稅購買記錄」對「待處理」項目掃碼或輸入序號登記</li>
+                    <li><strong class="hl">佛系退現金（免註冊、免掃碼）：</strong>結帳出示護照付含稅價即可，不需綁卡；離境海關亮綠燈後，直接去新千歲 69 號門 <strong>CASH JAPAN</strong> 刷護照領日圓現鈔。</li>
+                    <li><strong>已綁卡也能改領現：</strong>即使先前已在網頁綁定信用卡，離境時直接去現金機台刷護照領現，系統會<strong>自動覆蓋取消</strong>原本的信用卡退款。</li>
+                    <li><strong>線上退卡／查明細（180 日內補登）：</strong>須先在<strong>日本有第一筆消費</strong>後，掃收據 QR 進官網建立帳號（一護照限一帳）；之後登入一律用信箱收到的「<strong>登入 ID</strong>」＋密碼（不是 Email），購物隔日起 <strong>180 天內</strong>可設定退卡。</li>
                 </ol>
-                <div class="note">🔍 確認畫面顯示：Refund Amount（退款金額）、Transaction ID、「請於出境時接受海關確認」。</div>
-            </div>
-
-            <div class="tab-pane" id="tab-jt">
-                🌐 <a href="https://j-taxrefund.com" target="_blank"><strong>j-taxrefund.com</strong></a><br>
-                <span style="font-size:.86rem;color:var(--muted);">配合店家：<strong>鶴羽／札幌／SUNDRUG／大國藥妝</strong>、松本清、Drug eleven、Outlet 等</span>
-                <ol>
-                    <li><strong class="hl">退現金免掃碼：</strong>在<strong>札幌藥妝</strong>等配合店家選<strong>退現金</strong>者，<strong>無須掃描註冊明細 QR Code</strong>。</li>
-                    <li><strong class="hl">回飯店或 180 日內補登：</strong>若要線上退卡／查紀錄，用信箱收到的「<strong>登入 ID</strong>」＋密碼登入，再掃單據官方 QR Code 即可。</li>
-                </ol>
-                <div class="note">⚠️ 是用信箱收到的「<strong>登入 ID</strong>」登入（不是 Email），收不到記得查垃圾郵件。</div>
+                <div class="note">⚠️ <strong>資安提醒：</strong>綁信用卡須輸安全碼（CVV）並試刷驗證；建議綁<strong>低額度專用卡</strong>並於綁定後立刻用銀行 App 關閉「國內外網路交易功能」（負向退稅入帳不受影響），或直接走機場領現！</div>
             </div>
 
             <div class="tab-pane" id="tab-gb">
-                📱 App：<code>Global Blue – Shop Tax Free</code>（簡中／英／日文）<br>
-                <span style="font-size:.86rem;color:var(--muted);">大丸松坂屋、高島屋、三越伊勢丹、友都八喜、EDION 愛電王、SUGI 藥局、JINS/OWNDAYS/Zoff、全家等</span>
+                📱 App：<code>Global Blue – Shop Tax Free</code>（簡中／英／日文，支援免註冊先消費）<br>
+                <span style="font-size:.86rem;color:var(--muted);">配合店家：<strong>大丸松坂屋（札幌大丸）、高島屋、三越伊勢丹、近鐵百貨、京王百貨、友都八喜、EDION 愛電王、LAOX、SUGI 藥局</strong>、JINS/OWNDAYS/Zoff 等</span>
                 <ol>
-                    <li><strong>免註冊先購買：</strong>同店同日未稅滿 ¥5,000 出示護照，店家直接上傳紀錄（不用事前註冊）。</li>
-                    <li><strong>退現 vs 退卡：</strong>領現金免註冊直接去機場或友都八喜；退信用卡須於 <strong>離境後 3 週內</strong> 設定（3 個月內辦理），否則寄虛擬預付卡。</li>
-                    <li><strong>出境審查：</strong><span class="hl">託運前</span>帶商品過審查（90 天內離境，少一件整筆不退）。</li>
+                    <li><strong>免註冊先購買：</strong>同店同日未稅滿 ¥5,000 出示護照，店家直接上傳紀錄（百貨須於當日免稅櫃台辦理）。</li>
+                    <li><strong>機場領現金（通常免註冊）：</strong>海關亮綠燈後，憑護照至支援機場的 <strong>CASH JAPAN</strong>（<strong>新千歲</strong>、成田、關西、神戶、福岡、中部共 6 機場）領現；實測即使 App 先綁卡，多仍可刷護照改領現。（⚠️ 羽田／那霸無 GB 現金服務）</li>
+                    <li><strong>線上退信用卡（免 CVV）：</strong>須於<strong>離境後 3 週內</strong>設定（3 個月內辦理），否則改寄虛擬預付卡；出境審查須於 <strong>90 天內託運前</strong>完成（少一件整筆不退）。</li>
                 </ol>
-                <div class="note">🚨 <strong>退信用卡務必選「JCB 卡」：</strong>選 VISA／Master 會被超差匯率轉台幣（約少 10%）；選 <strong>JCB（尤其日圓雙幣卡）</strong> 可拿回近 100% 日幣！</div>
-                <div class="note blue">🏢 <strong>友都八喜札幌店（市區領現）：</strong>別家 Global Blue 店（如大丸札幌）買的也能帶<strong>商品＋收據＋護照</strong>去領。須綁 <strong>VISA／Master 卡擔保</strong>，收退稅額 <strong>5%（¥150～¥500）</strong>；未過海關會從卡扣回。</div>
+                <div class="note">🚨 <strong>退信用卡務必選「JCB 卡」：</strong>選台灣 VISA／Master 會被超差匯率（DCC）強制轉台幣（匯損約 10%）；選 <strong>JCB（尤其日圓雙幣卡）</strong> 免輸安全碼且可拿回近 100% 日幣！</div>
+                <div class="note blue">🏢 <strong>友都八喜札幌店（市區先領現金）：</strong>全日本 11 間指定店（含札幌店，另有 LAOX 銀座本店 KIOSK）提供市區領現，別家 Global Blue 店（如大丸札幌）買的也能帶<strong>實體商品＋收據＋護照</strong>於當日去領。現場須刷 <strong>VISA／Master 擔保</strong>，加收退稅額 <strong>5%（¥150～¥500）</strong>；<strong>領現後離境仍必過海關</strong>，未確認會從擔保卡扣回。</div>
+            </div>
+
+            <div class="tab-pane" id="tab-jp">
+                🌐 <a href="https://jprefund.com" target="_blank" rel="noopener"><strong>jprefund.com</strong></a>（Smart Detax 體系，純網頁<strong>無官方 App</strong>）<br>
+                <span style="font-size:.86rem;color:var(--muted);">配合店家：<strong>Alpen Group（SPORTS DEPO／GOLF5／Alpen Outdoors）、KoKuMiN 國民藥妝（1.25%）、Welcia 藥妝（1.18%）</strong>、3COINS、東急手創館、思夢樂等</span>
+                <ol>
+                    <li><strong>可事前註冊：</strong>先用 Email 驗證設密碼，填妥護照資料與上方<strong>台灣英文地址</strong>（⚠️ <strong>切勿填日本飯店地址</strong>，否則恐被判定為日本居民而無法退稅）。</li>
+                    <li><strong>結帳必拍＋線上認領：</strong>拍下收據上的 QR Code 與 <code>Transaction ID</code> ➜ 進「免稅購買記錄」認領交易。</li>
+                    <li><strong class="hl">退現金「必須手動勾選」：</strong>若要在機場領現，務必於系統內明確勾選<strong>「在機場退現金（Cash at Airport）」</strong>；完全沒上網登記，機場機台會因查無退款方式而<strong>無法出鈔</strong>！</li>
+                </ol>
+                <div class="note">🔍 確認畫面應顯示 Refund Amount、Transaction ID、「請於出境時接受海關確認」。⚠️ 若已勾選信用卡退款，到機場可能無法直接改領現；反之若機場機台卡關或排太久，可當場改回線上退信用卡。</div>
+            </div>
+
+            <div class="tab-pane" id="tab-pie">
+                📱 App：<code>PIE VAT</code>（iOS／Android；大型合作商場另設 <code>PIE VAT Station</code> 櫃台／機台）<br>
+                <span style="font-size:.86rem;color:var(--muted);">配合店家：<strong>三井 Outlet Park（如札幌北廣島）</strong>、LaLaport、東急 Plaza、SHIBUYA109、<strong>Montbell 獨立門市</strong>等</span>
+                <ol>
+                    <li><strong class="hl">必須「購物當天」完成登記：</strong>結帳先付含稅價後，<strong>當天</strong>打開 App 掃店家 QR（或輸入 6 位數申請碼／至商場 PIE VAT Station），無法拖到隔天或機場才補登！同商場多家合作店當日可合併滿 ¥5,000。</li>
+                    <li><strong>上傳 3 樣照片：</strong>依指示拍攝<strong>完整收據（勿折疊或遮蔽底部編號）</strong>、<strong>護照資料頁</strong>、護照上的<strong>日本入境許可貼紙</strong>。</li>
+                    <li><strong>全數位退款（無機場領現）：</strong>在 App 綁定退款管道——<strong>信用卡／簽帳金融卡、PayPal、WeChat Pay 或銀行轉帳</strong>；離境完成海關確認後，最遲約 <strong>1 個月內</strong>撥款。</li>
+                </ol>
+                <div class="note">🚫 <strong>更正注意：日本機場機台不支援 PIE VAT 領現金！</strong>新千歲 CASH JAPAN 與 Glory Self Tax Refund 支援名單均不含 PIE VAT，請直接在 App 內走數位提領。</div>
+                <div class="note green">🧮 <strong>雙層手續費參考：</strong>① 店家／平台服務費約未稅 <strong>1.5%～3.0%</strong>（依店家）＋ ② 提領手續費約未稅 <strong>0.28%～0.36%</strong>。</div>
             </div>
 
             <details class="sub">
-                <summary>📸 結帳後兩種登記方式（非退現金時）</summary>
+                <summary>📸 結帳後兩種登記方式（JPrefund／J-TaxRefund 線上退卡時）</summary>
                 <div class="sub-body">
                     <ul>
-                        <li><strong>方式 A 掃 QR Code：</strong>打開對應平台 ➜ 掃明細官方 QR ➜ 核對金額送出。</li>
+                        <li><strong>方式 A 掃 QR Code：</strong>打開對應平台網頁 ➜ 掃明細官方 QR ➜ 核對金額並選擇退款方式送出。</li>
                         <li><strong>方式 B 手動輸入序號：</strong>輸入單據上的 <code>Transaction ID</code> ➜ 核對資料完成。</li>
                         <li>出境前狀態顯示「待處理／待退稅」屬正常；切勿只拍無退稅碼的一般收據。</li>
                     </ul>
@@ -2266,24 +2385,31 @@
             <details class="sub" open>
                 <summary>✈️ 新千歲機場退稅審查＆領現金位置</summary>
                 <div class="sub-body">
-                    <h4>1️⃣ 託運前｜國際線 3F 實體審查機台</h4>
-                    <p>帶免稅商品先刷護照判定紅綠燈：<strong>綠燈</strong>可直接去託運行李；<strong>紅燈</strong>須帶商品至海關人工抽查。</p>
+                    <h4>1️⃣ 託運前｜海關出境確認（二選一，亮綠燈再託運！）</h4>
+                    <ul>
+                        <li><strong>方式 A 實體機台（國際線 3F）：</strong>帶免稅商品刷護照判定紅綠燈。</li>
+                        <li><strong>方式 B Visit Japan Web 手機確認：</strong>新千歲為支援機場之一！於國際線大廳連上海關專用 Wi-Fi（SSID：<code>Customs_WiFi_For_TaxRefund</code>／密碼：<code>jcustoms</code>），直接於 VJW 線上驗證免排實體機台。</li>
+                        <li><strong>紅綠燈判定：</strong><strong>綠燈</strong>即可安心託運行李；<strong>紅燈</strong>須帶全部免稅品至海關人工查驗（境內已拆封食用或缺件將整筆取消）。</li>
+                    </ul>
                     <h4>2️⃣ 安檢後｜69 號登機門旁 CASH JAPAN</h4>
                     <ul>
                         <li><strong>僅此一處：</strong>人工櫃台 07:00–20:00 ／ 自助機 <strong>06:00–20:30</strong>（單筆上限 10 萬日圓，只需護照免收據，約 1 分鐘）。</li>
-                        <li><strong>支援 4 家：</strong><code>J-TaxRefund</code>、<code>JPrefund</code>、<code>Global Blue</code>、<code>IntaSect</code>（無 PIE VAT）。</li>
-                        <li><strong>領現服務費：</strong>扣退稅額 <strong>10%</strong>（單筆 <strong>¥100～¥500</strong>，以 ¥50 取整）。</li>
+                        <li><strong>支援領現 4 家：</strong><code>J-TaxRefund</code>（免註冊）、<code>Global Blue</code>（免註冊）、<code>JPrefund</code>（<strong>須先上網勾選機場領現</strong>）、<code>IntaSect</code>。</li>
+                        <li><strong>🚫 不支援領現：</strong><code>PIE VAT</code>、<code>Ocean Tax Refund</code>（山田電機）➜ 皆須走線上數位退款。</li>
+                        <li><strong>領現服務費：</strong>扣退稅額 <strong>10%</strong>（單筆 <strong>¥100～¥500</strong>，以 ¥50 取整／小額尾數捨去）。</li>
                     </ul>
                 </div>
             </details>
 
             <details class="sub">
-                <summary>💳 退信用卡 vs 領現金怎麼選最划算？</summary>
+                <summary>💳 退信用卡 vs 佛系領現金＆防盜刷攻略</summary>
                 <div class="sub-body">
                     <ul>
-                        <li><strong>結帳與退稅完全脫鉤：</strong>可用現金／PayPay／任意卡結帳，退稅另外指定退回 <strong>JCB 卡</strong>（Global Blue 設 JCB 卡免安全碼）。</li>
-                        <li><strong>有 JCB 卡（尤其雙幣卡）：</strong>機場 Cash JAPAN 不用排隊可領現；<strong>大排長龍就放棄，回台灣再退 JCB 卡</strong>（省時又省 10% 領現費）。</li>
-                        <li><strong>只有 VISA / Master 卡：</strong>單筆退稅額 <strong>&gt; ¥5,000</strong>（機場 ¥500 封頂）或 <strong>&gt; ¥10,000</strong>（友都八喜 ¥500 封頂），<strong>領現金比退卡被吃匯差划算</strong>。</li>
+                        <li><strong>結帳與退稅完全脫鉤：</strong>可用現金／PayPay／任意卡結帳，退稅另外指定退回<strong>本人名義</strong>信用卡（英文姓名須與護照一致）。</li>
+                        <li><strong>🧘 佛系領現流（零資安風險）：</strong>買 <code>J-TaxRefund</code> 或 <code>Global Blue</code> 店家可完全免註冊、免綁卡，過海關亮綠燈後直接去 69 號門 CASH JAPAN 領現（付 10% 領現費換省心）。</li>
+                        <li><strong>🛡️ 綁卡防盜刷 3 招（2026/12 最新建議）：</strong>J-TaxRefund／JPrefund／PIE VAT 綁卡須輸安全碼（CVV），建議 ① 用<strong>額度低專用卡／餘額少簽帳金融卡</strong>；② 驗證綁完立刻從銀行 App <strong>關閉「國內外網路交易功能」</strong>（退稅屬負向入帳不受影響）；③ 開啟即時消費推播通知。</li>
+                        <li><strong>有 JCB 卡（尤其日圓雙幣卡）：</strong>機場 CASH JAPAN 不排隊可領現；<strong>大排長龍就放棄，回台灣再退 JCB 卡</strong>（Global Blue 綁 JCB 免安全碼、近零匯損又省 10% 領現費）。</li>
+                        <li><strong>只有 VISA / Master 卡：</strong>Global Blue 退卡匯損約 10%，若單筆退稅額 <strong>&gt; ¥5,000</strong>（機場 ¥500 封頂）或 <strong>&gt; ¥10,000</strong>（友都八喜 ¥500 封頂），<strong>領現金比退卡划算</strong>。</li>
                     </ul>
                 </div>
             </details>
@@ -2291,8 +2417,8 @@
             <div class="small-title">🧮 2026/11 新制手續費實算（買含稅 ¥11,000）</div>
             <div class="fee-grid">
                 <div class="fee free">
-                    <div class="st">唐吉訶德<br>BicCamera</div>
-                    <span class="fb">免手續費</span>
+                    <div class="st">唐吉／Bic／山田<br>札幌藥妝等</div>
+                    <span class="fb">店家 0%</span>
                     <div class="amt">¥1,000</div>
                 </div>
                 <div class="fee pct">
@@ -2306,7 +2432,7 @@
                     <div class="amt">¥790 / 680</div>
                 </div>
             </div>
-            <p style="font-size:.82rem;color:var(--muted);margin:6px 2px 0;">※ 11 月新制後百貨多為 2.3%；EDION 固定扣 ¥210（實退 ¥790）、3COINS 固定扣 ¥320（實退 ¥680）。若再去機場 Cash JAPAN 領現會再扣退稅額 10%（最低 ¥100）。</p>
+            <p style="font-size:.82rem;color:var(--muted);margin:6px 2px 0;">※ 11 月新制後百貨多為 2.3%；EDION 固定扣 ¥210（實退 ¥790）、3COINS 固定扣 ¥320（實退 ¥680）；PIE VAT 約扣未稅 1.5%～3%＋提領費 0.28%～0.36%。若再去機場 CASH JAPAN 領現會再扣退稅額 10%（¥100～¥500）。</p>
 
             <details class="sub" open id="drugstore-fees">
                 <summary>💊 日本 9 大藥妝店退稅手續費一覽（未稅價計算）</summary>
@@ -2323,18 +2449,18 @@
                         <div class="drug-fee-row"><div class="df-left"><span class="df-name">8. Welcia 藥妝</span><span class="df-plat jp">JPrefund</span></div><span class="df-pct paid">1.18%</span></div>
                         <div class="drug-fee-row"><div class="df-left"><span class="df-name">9. 國民 KoKuMiN</span><span class="df-plat jp">JPrefund</span></div><span class="df-pct paid">1.25%</span></div>
                     </div>
-                    <div class="tip-box">⚠️ <strong>注意：機場退現金手續費無法吸收！</strong>即使上述藥妝店端 0% 免手續費，若至機場 Cash JAPAN 領現金仍須自付機場領現服務費（退稅額 10%、最低 ¥100）。</div>
+                    <div class="tip-box">⚠️ <strong>注意：機場退現金手續費無法吸收！</strong>即使上述藥妝店端 0% 免手續費，若至機場 CASH JAPAN 領現金仍須自付機場領現服務費（退稅額 10%、單筆 ¥100～¥500）。</div>
                 </div>
             </details>
 
             <div class="small-title">☑️ 出境前檢查表 <span style="font-size:.8rem;color:var(--muted);font-weight:normal;">（點擊打勾，自動記住）</span></div>
             <div class="checklist" id="tax-checklist">
-                <div class="check-item" data-key="c1"><span class="check-box"></span><span class="txt">平台已註冊＆護照／英文地址填妥</span></div>
-                <div class="check-item" data-key="c2"><span class="check-box"></span><span class="txt">J-TaxRefund 登入 ID 已另存</span></div>
-                <div class="check-item" data-key="c3"><span class="check-box"></span><span class="txt">每筆明細 QR Code／序號都拍妥</span></div>
-                <div class="check-item" data-key="c4"><span class="check-box"></span><span class="txt">非退現金單據已於 180 日內／平台登錄</span></div>
-                <div class="check-item" data-key="c5"><span class="check-box"></span><span class="txt">Global Blue 退卡指定 JCB（離境 3 週內）</span></div>
-                <div class="check-item" data-key="c6"><span class="check-box"></span><span class="txt">託運前國際線 3F 審查・安檢後 69 號門領現</span></div>
+                <div class="check-item" data-key="c1"><span class="check-box"></span><span class="txt">JPrefund／GB／PIE VAT 視需要預裝，護照與台灣英文地址備妥</span></div>
+                <div class="check-item" data-key="c2"><span class="check-box"></span><span class="txt">J-TaxRefund 首筆消費後註冊並另存「登入 ID」（或走佛系領現）</span></div>
+                <div class="check-item" data-key="c3"><span class="check-box"></span><span class="txt">每筆明細 QR Code／Transaction ID 拍妥；PIE VAT 當日上傳完畢</span></div>
+                <div class="check-item" data-key="c4"><span class="check-box"></span><span class="txt">JPrefund 要領現已上網勾選「在機場退現金」</span></div>
+                <div class="check-item" data-key="c5"><span class="check-box"></span><span class="txt">Global Blue 退卡指定 JCB（3 週內）；綁卡後視需要關閉網購防盜刷</span></div>
+                <div class="check-item" data-key="c6"><span class="check-box"></span><span class="txt">託運前 3F 機台／VJW Wi-Fi 審查亮綠燈・安檢後 69 號門領現</span></div>
             </div>
 
             <div class="disclaimer">實際畫面可能因店家或系統版本略有不同，請以現場與官方平台資訊為準。</div>
@@ -2656,12 +2782,20 @@
             });
 
             // ---------- 退稅平台分頁 ----------
-            $(".tab-btn").on("click", function () {
-                var tab = $(this).data("tab");
+            function switchTaxTab(tab) {
                 $(".tab-btn").removeClass("active");
-                $(this).addClass("active");
+                $(".tab-btn[data-tab='" + tab + "']").addClass("active");
                 $(".tab-pane").removeClass("active");
                 $("#tab-" + tab).addClass("active");
+            }
+            $(".tab-btn").on("click", function () {
+                switchTaxTab($(this).data("tab"));
+            });
+            $(".plat-card[data-switch-tab]").on("click", function () {
+                var tab = $(this).data("switch-tab");
+                switchTaxTab(tab);
+                var $tabs = $("#sec-taxrefund .tabs");
+                if ($tabs.length) scrollToEl($tabs);
             });
 
             // ---------- 出境前檢查表（localStorage 記住勾選狀態） ----------
