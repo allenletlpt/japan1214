@@ -844,6 +844,122 @@
             line-height: 1.75;
         }
         .stay .name { font-weight: 700; color: var(--primary); font-size: .98rem; }
+        .addr-bi {
+            margin-top: 6px;
+            background: #fff;
+            border: 1.5px solid #dce8ff;
+            border-radius: 12px;
+            padding: 7px 10px;
+            font-size: .82rem;
+            line-height: 1.55;
+            color: #33415c;
+        }
+        .addr-bi .jp-line { font-weight: 700; color: #1e293b; }
+        .addr-bi .en-line { font-size: .77rem; color: var(--muted); margin-top: 1px; word-break: break-word; }
+        .addr-bi .addr-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+        .taxi-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: linear-gradient(135deg, #ff9f43, #ff6b6b);
+            color: #fff;
+            border: 0;
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-size: .75rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            box-shadow: 0 2px 6px rgba(255, 107, 107, .24);
+        }
+        .taxi-btn:active { transform: scale(.96); }
+        .copy-jp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            background: #f0f6ff;
+            color: var(--accent-dark);
+            border: 1px solid #c9ddff;
+            border-radius: 999px;
+            padding: 3px 9px;
+            font-size: .75rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .copy-jp-btn.copied { background: #e3f9ef; color: #137a4b; border-color: #a9e6c6; }
+        .taxi-modal-box { max-width: 460px; }
+        .taxi-card-body {
+            padding: 18px 16px;
+            text-align: center;
+            background: #fff;
+        }
+        .taxi-lead {
+            display: inline-block;
+            background: #fff4dd;
+            color: #9c5b00;
+            border: 1px solid #ffe0a3;
+            border-radius: 999px;
+            padding: 3px 12px;
+            font-size: .82rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+        .taxi-jp-name {
+            font-size: 1.38rem;
+            font-weight: 900;
+            color: #0f172a;
+            line-height: 1.35;
+            margin-bottom: 10px;
+        }
+        .taxi-jp-addr {
+            background: #f4f8ff;
+            border: 2px solid #9fc2ff;
+            border-radius: 14px;
+            padding: 12px;
+            font-size: 1.12rem;
+            font-weight: 900;
+            color: #0f172a;
+            line-height: 1.5;
+            user-select: all;
+        }
+        .taxi-en-addr {
+            margin-top: 8px;
+            font-size: .82rem;
+            color: var(--muted);
+            line-height: 1.45;
+        }
+        .taxi-tel {
+            margin-top: 8px;
+            font-size: .95rem;
+            font-weight: 900;
+            color: var(--accent-dark);
+            letter-spacing: .5px;
+        }
+        .taxi-modal-actions {
+            display: flex;
+            gap: 8px;
+            padding: 10px 14px;
+            border-top: 1px solid var(--line);
+            background: #fbfdff;
+        }
+        .taxi-modal-actions button {
+            flex: 1;
+            border: 0;
+            border-radius: 12px;
+            padding: 10px;
+            font-weight: 700;
+            font-size: .9rem;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .taxi-copy-main { background: linear-gradient(135deg, #5b8ef4, #4073e0); color: #fff; }
+        .taxi-close-main { background: #f1f5fb; color: var(--primary); }
 
         /* ===== 原生 details 子摺疊 ===== */
         details.sub {
@@ -1780,8 +1896,8 @@
             <button type="button" class="update-badge" id="update-badge" title="點擊切換完整更新時間">
                 <span class="ub-dot" aria-hidden="true"></span>
                 <span>🕒</span>
-                <span class="ub-short">更新 <time datetime="2026-12-14T08:24:00+08:00">12/14 08:24</time></span>
-                <span class="ub-full">更新：<time datetime="2026-12-14T08:24:00+08:00">2026/12/14 08:24（台灣時間）</time></span>
+                <span class="ub-short">更新 <time datetime="2026-12-14T20:28:00+08:00">12/14 20:28</time></span>
+                <span class="ub-full">更新：<time datetime="2026-12-14T20:28:00+08:00">2026/12/14 20:28（台灣時間）</time></span>
             </button>
             <div class="snowflakes" aria-hidden="true">
                 <span>❄️</span><span>❅</span><span>✦</span><span>❄️</span><span>❆</span><span>✧</span>
@@ -1919,6 +2035,14 @@
                             🎆 <strong>煙火施放：</strong>18:00<br>
                             ✨ <strong>高級紅樹演出：</strong>每天 18:30、19:30、20:30 起（每次約 15 分鐘）</div>
                             <div class="route">🚶 就在小丑漢堡碼頭末廣店旁，步行 1–2 分鐘。</div>
+                            <div class="addr-bi">
+                                <div class="jp-line">🇯🇵 〒040-0053 北海道函館市末広町14-12（金森赤レンガ倉庫）</div>
+                                <div class="en-line">🇬🇧 14-12 Suehirocho, Hakodate, Hokkaido 040-0053</div>
+                                <div class="addr-btns">
+                                    <button type="button" class="taxi-btn js-taxi" data-jp-name="金森赤レンガ倉庫" data-jp-addr="〒040-0053 北海道函館市末広町14-12" data-en-addr="14-12 Suehirocho, Hakodate, Hokkaido 040-0053" data-tel="0138-27-5530">🚕 給司機看</button>
+                                    <button type="button" class="copy-jp-btn js-copy" data-copy="〒040-0053 北海道函館市末広町14-12 金森赤レンガ倉庫">📋 複製日文</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <details class="sub">
@@ -1941,9 +2065,16 @@
                         </div>
                     </details>
                     <div class="stay">
-                        <div class="name">🏨 函館世紀濱海 SPA 飯店（Century Marina Hakodate）</div>
-                        📍 <a href="https://www.google.com/maps/search/?api=1&query=Century+Marina+Hakodate" target="_blank">22-13 Otemachi, Hakodate, Hokkaido 040-0064</a><br>
-                        📞 <a href="tel:+81138232121">+81 138-23-2121</a>　🌐 <a href="https://www.centurymarina.com" target="_blank">官網</a><br>
+                        <div class="name">🏨 函館世紀濱海 SPA 飯店（センチュリーマリーナ函館 / Century Marina Hakodate）</div>
+                        <div class="addr-bi">
+                            <div class="jp-line">🇯🇵 〒040-0064 北海道函館市大手町22-13（センチュリーマリーナ函館）</div>
+                            <div class="en-line">🇬🇧 <a href="https://www.google.com/maps/search/?api=1&query=Century+Marina+Hakodate" target="_blank">22-13 Otemachi, Hakodate, Hokkaido 040-0064</a></div>
+                            <div class="addr-btns">
+                                <button type="button" class="taxi-btn js-taxi" data-jp-name="センチュリーマリーナ函館" data-jp-addr="〒040-0064 北海道函館市大手町22-13" data-en-addr="22-13 Otemachi, Hakodate, Hokkaido 040-0064" data-tel="0138-23-2121">🚕 給司機看</button>
+                                <button type="button" class="copy-jp-btn js-copy" data-copy="〒040-0064 北海道函館市大手町22-13 センチュリーマリーナ函館">📋 複製日文</button>
+                            </div>
+                        </div>
+                        📞 <a href="tel:+81138232121">+81 138-23-2121</a>（日本境內 0138-23-2121）　🌐 <a href="https://www.centurymarina.com" target="_blank">官網</a><br>
                         ℹ️ 距 JR 函館站步行約 6 分鐘，緊鄰函館朝市及摩周丸紀念館；到五稜郭、湯之川溫泉車程不到 10 分鐘。
                     </div>
                 </div>
@@ -1984,6 +2115,14 @@
                                 <div class="pay-top"><span class="pay-fare">💴 單程 ¥290（今日 4 趟合計 ¥1,100）</span><span class="pay-pill ok">iPhone Suica ✅</span><span class="pay-pill no">信用卡感應 ❌</span><span class="pay-pill ok">現金 ✅</span></div>
                                 <div class="pay-rec">⭐ 建議：今日搭 4 趟推薦買<b>「市電 1 日券 ¥800」</b>（飯店／車上付現或手機 DohNa!! 刷卡）省 ¥300；不買券則直接刷 <b>iPhone Suica</b>。</div>
                             </div>
+                            <div class="addr-bi">
+                                <div class="jp-line">🇯🇵 〒042-0932 北海道函館市湯川町2丁目28-1（湯倉神社）</div>
+                                <div class="en-line">🇬🇧 2-28-1 Yunokawacho, Hakodate, Hokkaido 042-0932</div>
+                                <div class="addr-btns">
+                                    <button type="button" class="taxi-btn js-taxi" data-jp-name="湯倉神社（ゆくらじんじゃ）" data-jp-addr="〒042-0932 北海道函館市湯川町2丁目28-1" data-en-addr="2-28-1 Yunokawacho, Hakodate, Hokkaido 042-0932" data-tel="0138-57-8282">🚕 給司機看</button>
+                                    <button type="button" class="copy-jp-btn js-copy" data-copy="〒042-0932 北海道函館市湯川町2丁目28-1 湯倉神社">📋 複製日文</button>
+                                </div>
+                            </div>
                         </div>
                         <div class="tl-item">
                             <span class="tl-time">中午</span>
@@ -1993,6 +2132,14 @@
                             <div class="pay-bar">
                                 <div class="pay-top"><span class="pay-fare">💴 單程 ¥270（1 日券免再付）</span><span class="pay-pill ok">iPhone Suica ✅</span><span class="pay-pill no">信用卡感應 ❌</span><span class="pay-pill ok">現金 ✅</span></div>
                                 <div class="pay-rec">⭐ 建議：出示<b>市電 1 日券</b>或直接刷 <b>iPhone Suica</b>。</div>
+                            </div>
+                            <div class="addr-bi">
+                                <div class="jp-line">🇯🇵 〒040-0001 北海道函館市五稜郭町43-9（五稜郭タワー）</div>
+                                <div class="en-line">🇬🇧 43-9 Goryokakucho, Hakodate, Hokkaido 040-0001</div>
+                                <div class="addr-btns">
+                                    <button type="button" class="taxi-btn js-taxi" data-jp-name="五稜郭タワー" data-jp-addr="〒040-0001 北海道函館市五稜郭町43-9" data-en-addr="43-9 Goryokakucho, Hakodate, Hokkaido 040-0001" data-tel="0138-51-4785">🚕 給司機看</button>
+                                    <button type="button" class="copy-jp-btn js-copy" data-copy="〒040-0001 北海道函館市五稜郭町43-9 五稜郭タワー">📋 複製日文</button>
+                                </div>
                             </div>
                         </div>
                         <div class="tl-item">
@@ -2014,12 +2161,28 @@
                                 <div class="pay-top"><span class="pay-fare">💴 纜車往復 ¥1,800（單程 ¥1,200）</span><span class="pay-pill ok">iPhone Suica ✅</span><span class="pay-pill warn">信用卡 ⚠️ 窗口刷卡</span><span class="pay-pill ok">現金 ✅</span></div>
                                 <div class="pay-rec">⭐ 建議：確認無起霧後於售票處／機台用<b>信用卡或 iPhone Suica</b>購票（閘門不支援信用卡直接感應）。</div>
                             </div>
+                            <div class="addr-bi">
+                                <div class="jp-line">🇯🇵 〒040-0054 北海道函館市元町19-7（函館山ロープウェイ 山麓駅）</div>
+                                <div class="en-line">🇬🇧 19-7 Motomachi, Hakodate, Hokkaido 040-0054（坡陡天冷可搭計程車）</div>
+                                <div class="addr-btns">
+                                    <button type="button" class="taxi-btn js-taxi" data-jp-name="函館山ロープウェイ 山麓駅" data-jp-addr="〒040-0054 北海道函館市元町19-7" data-en-addr="19-7 Motomachi, Hakodate, Hokkaido 040-0054" data-tel="0138-23-3105">🚕 給司機看</button>
+                                    <button type="button" class="copy-jp-btn js-copy" data-copy="〒040-0054 北海道函館市元町19-7 函館山ロープウェイ 山麓駅">📋 複製日文</button>
+                                </div>
+                            </div>
                             <div class="tip-box">🌫️ 山頂易起大霧，出發前先查 <a class="inline-live" href="https://334.co.jp/cht/" target="_blank" rel="noopener">🚡 纜車運行＆即時影像</a>；大霧停駛看 <a class="inline-live snow" href="#card-snow-backup" data-goto="card-snow-backup">❄️ 函館備案</a>。</div>
                         </div>
                     </div>
                     <div class="stay">
-                        <div class="name">🏨 函館世紀濱海 SPA 飯店（續住）</div>
-                        📞 <a href="tel:+81138232121">+81 138-23-2121</a>　📍 <a href="https://www.google.com/maps/search/?api=1&query=Century+Marina+Hakodate" target="_blank">地圖</a>
+                        <div class="name">🏨 函館世紀濱海 SPA 飯店（センチュリーマリーナ函館｜續住）</div>
+                        <div class="addr-bi">
+                            <div class="jp-line">🇯🇵 〒040-0064 北海道函館市大手町22-13（センチュリーマリーナ函館）</div>
+                            <div class="en-line">🇬🇧 <a href="https://www.google.com/maps/search/?api=1&query=Century+Marina+Hakodate" target="_blank">22-13 Otemachi, Hakodate, Hokkaido 040-0064</a></div>
+                            <div class="addr-btns">
+                                <button type="button" class="taxi-btn js-taxi" data-jp-name="センチュリーマリーナ函館" data-jp-addr="〒040-0064 北海道函館市大手町22-13" data-en-addr="22-13 Otemachi, Hakodate, Hokkaido 040-0064" data-tel="0138-23-2121">🚕 給司機看（回飯店）</button>
+                                <button type="button" class="copy-jp-btn js-copy" data-copy="〒040-0064 北海道函館市大手町22-13 センチュリーマリーナ函館">📋 複製日文</button>
+                            </div>
+                        </div>
+                        📞 <a href="tel:+81138232121">+81 138-23-2121</a>（0138-23-2121）
                     </div>
                 </div>
             </div>
@@ -2060,6 +2223,14 @@
                                 <div class="pay-top"><span class="pay-fare">💴 已預訂指定席（參考約 ¥9,440/人）</span><span class="pay-pill no">iPhone Suica ❌ 跨區不適用</span><span class="pay-pill ok">信用卡 ✅ 已預付</span></div>
                                 <div class="pay-rec">⭐ 建議：免現場付款，憑<b>原刷卡實體信用卡＋QR 碼</b>提前於售票機領紙本車票。</div>
                             </div>
+                            <div class="addr-bi">
+                                <div class="jp-line">🇯🇵 〒040-0063 北海道函館市若松町12-13（JR函館駅｜拖行李大雪可搭計程車約 3 分）</div>
+                                <div class="en-line">🇬🇧 12-13 Wakamatsucho, Hakodate, Hokkaido 040-0063 (JR Hakodate Station)</div>
+                                <div class="addr-btns">
+                                    <button type="button" class="taxi-btn js-taxi" data-jp-name="JR函館駅" data-jp-addr="〒040-0063 北海道函館市若松町12-13" data-en-addr="12-13 Wakamatsucho, Hakodate, Hokkaido 040-0063" data-tel="">🚕 給司機看（JR函館駅）</button>
+                                    <button type="button" class="copy-jp-btn js-copy" data-copy="〒040-0063 北海道函館市若松町12-13 JR函館駅">📋 複製日文</button>
+                                </div>
+                            </div>
                             <div class="privacy-slot" data-private-key="jr">
                                 <div class="privacy-lock">
                                     <div class="pl-info">🔒 JR 訂票憑證與 QR 碼已上鎖<span class="pl-sub">含預訂編號、座位資訊、取票 QR 碼與訂票代碼</span></div>
@@ -2072,6 +2243,14 @@
                             <div class="tl-title">搭計程車先至 <a href="https://www.google.com/maps/search/?api=1&query=Tmark+City+Hotel+Sapporo+Odori" target="_blank">Tmark City Hotel Sapporo Odori</a> 放行李</div>
                             <p>抵達 JR 札幌站後直接搭計程車前往飯店寄放行李（免在雪地拖行李走地下道轉乘），預計 14:30 前完成寄放，輕裝直奔白色戀人公園（入住時間 15:00 起，晚上逛完直接回飯店 Check-in 即可）。</p>
                             <div class="route">🚕 JR 札幌站南口搭計程車直達飯店約 7 分鐘（若改搭地鐵至「大通站」單程 ¥210，出站需再步行約 7 分鐘）。</div>
+                            <div class="addr-bi">
+                                <div class="jp-line">🇯🇵 〒060-0062 北海道札幌市中央区南2条西7丁目12-1（Tマークシティホテル札幌大通）</div>
+                                <div class="en-line">🇬🇧 Minami 2-jo Nishi 7-chome 12-1, Chuo-ku, Sapporo, Hokkaido 060-0062</div>
+                                <div class="addr-btns">
+                                    <button type="button" class="taxi-btn js-taxi" data-jp-name="Tマークシティホテル札幌大通" data-jp-addr="〒060-0062 北海道札幌市中央区南2条西7丁目12-1" data-en-addr="Minami 2-jo Nishi 7-chome 12-1, Chuo-ku, Sapporo, Hokkaido 060-0062" data-tel="011-219-3300">🚕 放大給司機看</button>
+                                    <button type="button" class="copy-jp-btn js-copy" data-copy="〒060-0062 北海道札幌市中央区南2条西7丁目12-1 Tマークシティホテル札幌大通">📋 複製日文</button>
+                                </div>
+                            </div>
                             <div class="pay-bar">
                                 <div class="pay-top"><span class="pay-fare">💴 計程車約 ¥900–¥1,200（含冬季 2 成加成）</span><span class="pay-pill warn">iPhone Suica ⚠️ 部分車輛</span><span class="pay-pill warn">信用卡 ⚠️ 多數可</span><span class="pay-pill ok">現金 ✅</span></div>
                                 <div class="pay-rec">⭐ 建議：用<b>信用卡（感應／插卡）</b>或 <b>GO App 叫車綁卡</b>；現金亦建議備妥 ¥1,500（非每台都支援 Suica）。</div>
@@ -2123,7 +2302,14 @@
                                 <li>可做專屬<strong>原創餅乾盒</strong>，約 20–30 分鐘取件。</li>
                             </ul>
                             <div class="stay" style="margin-top:10px;">
-                                📍 <a href="https://www.google.com/maps/search/?api=1&query=北海道札幌市西區宮之澤2條2丁目11-36" target="_blank">札幌市西區宮之澤 2 條 2 丁目 11-36</a><br>
+                                <div class="addr-bi" style="margin-top:0;margin-bottom:6px;">
+                                    <div class="jp-line">🇯🇵 〒063-0052 北海道札幌市西区宮の沢2条2丁目11-36（白い恋人パーク）</div>
+                                    <div class="en-line">🇬🇧 <a href="https://www.google.com/maps/search/?api=1&query=北海道札幌市西区宮の沢2条2丁目11-36" target="_blank">2-2-11-36 Miyanosawa, Nishi-ku, Sapporo, Hokkaido 063-0052</a></div>
+                                    <div class="addr-btns">
+                                        <button type="button" class="taxi-btn js-taxi" data-jp-name="白い恋人パーク" data-jp-addr="〒063-0052 北海道札幌市西区宮の沢2条2丁目11-36" data-en-addr="2-2-11-36 Miyanosawa, Nishi-ku, Sapporo, Hokkaido 063-0052" data-tel="011-666-1481">🚕 給司機看</button>
+                                        <button type="button" class="copy-jp-btn js-copy" data-copy="〒063-0052 北海道札幌市西区宮の沢2条2丁目11-36 白い恋人パーク">📋 複製日文</button>
+                                    </div>
+                                </div>
                                 🚇 地鐵東西線「宮之澤站」2 號出口步行約 7–10 分鐘<br>
                                 ⏰ 冬季點燈期間（12/1–3/31）：整體 10:00–19:00（付費區最後入場 16:30、戶外點燈 16:00–19:00，以官網為準）<br>
                                 💡 戶外免費區亮點有限，<strong>購票進付費園區</strong>再接著看 16:00 點燈最精華！
@@ -2132,9 +2318,16 @@
                     </details>
 
                     <div class="stay">
-                        <div class="name">🏨 Tmark City Hotel Sapporo Odori（札幌大通 Tmark 城市飯店）</div>
-                        📍 <a href="https://www.google.com/maps/search/?api=1&query=Tmark+City+Hotel+Sapporo+Odori" target="_blank">北海道札幌市中央區南2條西7丁目12-1（Chuo-Ku Minami2Jo Nishi 7-12-1）</a><br>
-                        📞 <a href="tel:+81112193300">+81 11-219-3300</a>　🌐 <a href="https://tmarkcity.com/" target="_blank" rel="noopener">官網</a><br>
+                        <div class="name">🏨 Tmark City Hotel Sapporo Odori（Tマークシティホテル札幌大通 / 札幌大通 Tmark 城市飯店）</div>
+                        <div class="addr-bi">
+                            <div class="jp-line">🇯🇵 〒060-0062 北海道札幌市中央区南2条西7丁目12-1（Tマークシティホテル札幌大通）</div>
+                            <div class="en-line">🇬🇧 <a href="https://www.google.com/maps/search/?api=1&query=Tmark+City+Hotel+Sapporo+Odori" target="_blank">Minami 2-jo Nishi 7-chome 12-1, Chuo-ku, Sapporo, Hokkaido 060-0062</a></div>
+                            <div class="addr-btns">
+                                <button type="button" class="taxi-btn js-taxi" data-jp-name="Tマークシティホテル札幌大通" data-jp-addr="〒060-0062 北海道札幌市中央区南2条西7丁目12-1" data-en-addr="Minami 2-jo Nishi 7-chome 12-1, Chuo-ku, Sapporo, Hokkaido 060-0062" data-tel="011-219-3300">🚕 給司機看</button>
+                                <button type="button" class="copy-jp-btn js-copy" data-copy="〒060-0062 北海道札幌市中央区南2条西7丁目12-1 Tマークシティホテル札幌大通">📋 複製日文</button>
+                            </div>
+                        </div>
+                        📞 <a href="tel:+81112193300">+81 11-219-3300</a>（日本境內 011-219-3300）　🌐 <a href="https://tmarkcity.com/" target="_blank" rel="noopener">官網</a><br>
                         🕒 入住 15:00 – 00:00 ／ 退房 11:00 前（連住 3 晚：12/16 – 12/19）<br>
                         ℹ️ 地鐵「大通站」步行約 7 分鐘、大通公園約 2 分鐘，緊鄰狸小路 7 丁目旁，逛街及 Day 5 大通站集合都相當方便。
                     </div>
@@ -2171,6 +2364,14 @@
                                 <div class="pay-top"><span class="pay-fare">💴 地鐵 ¥210 ＋ JR 單程 ¥800</span><span class="pay-pill ok">iPhone Suica ✅</span><span class="pay-pill no">JR 信用卡感應 ❌</span><span class="pay-pill ok">現金 ✅</span></div>
                                 <div class="pay-rec">⭐ 建議：全程用<b>iPhone Suica</b>直接逼進出站最快（JR 改札機不可感應信用卡，售票機買紙票才可刷卡）。</div>
                             </div>
+                            <div class="addr-bi">
+                                <div class="jp-line">🇯🇵 〒047-0014 北海道小樽市住ノ江2丁目5-1（小樽総鎮守 住吉神社）</div>
+                                <div class="en-line">🇬🇧 2-5-1 Suminoe, Otaru, Hokkaido 047-0014</div>
+                                <div class="addr-btns">
+                                    <button type="button" class="taxi-btn js-taxi" data-jp-name="小樽総鎮守 住吉神社" data-jp-addr="〒047-0014 北海道小樽市住ノ江2丁目5-1" data-en-addr="2-5-1 Suminoe, Otaru, Hokkaido 047-0014" data-tel="0134-23-0785">🚕 給司機看</button>
+                                    <button type="button" class="copy-jp-btn js-copy" data-copy="〒047-0014 北海道小樽市住ノ江2丁目5-1 住吉神社">📋 複製日文</button>
+                                </div>
+                            </div>
                         </div>
                         <div class="tl-item">
                             <span class="tl-time">11:00–12:30 重頭戲・水族館</span>
@@ -2181,6 +2382,14 @@
                             <div class="pay-bar">
                                 <div class="pay-top"><span class="pay-fare">💴 JR ¥210 ＋ 巴士單程 ¥240（來回 ¥480）</span><span class="pay-pill ok">iPhone Suica ✅</span><span class="pay-pill no">信用卡感應 ❌</span><span class="pay-pill ok">現金 ✅</span></div>
                                 <div class="pay-rec">⭐ 建議：<b>iPhone Suica</b>（公車後門上車感應、前門下車感應免找零；只來回水族館 ¥480 不用買 ¥800 巴士一日券）。</div>
+                            </div>
+                            <div class="addr-bi">
+                                <div class="jp-line">🇯🇵 〒047-0047 北海道小樽市祝津3丁目303（おたる水族館｜趕時間或巴士客滿可搭計程車）</div>
+                                <div class="en-line">🇬🇧 3-303 Shukutsu, Otaru, Hokkaido 047-0047</div>
+                                <div class="addr-btns">
+                                    <button type="button" class="taxi-btn js-taxi" data-jp-name="おたる水族館" data-jp-addr="〒047-0047 北海道小樽市祝津3丁目303" data-en-addr="3-303 Shukutsu, Otaru, Hokkaido 047-0047" data-tel="0134-33-1400">🚕 給司機看</button>
+                                    <button type="button" class="copy-jp-btn js-copy" data-copy="〒047-0047 北海道小樽市祝津3丁目303 おたる水族館">📋 複製日文</button>
+                                </div>
                             </div>
                             <div class="tip-box">❄️ 12/12 起進入冬季營業（成人 ¥1,300，戶外海獸公園關閉），散步會依天候與企鵝狀況微調。</div>
                         </div>
@@ -2209,6 +2418,14 @@
                             <div class="pay-bar">
                                 <div class="pay-top"><span class="pay-fare">💴 JR 回札幌 ¥800（加天狗山：巴士來回 ¥480＋冬季纜車往復 ¥2,000）</span><span class="pay-pill ok">iPhone Suica ✅</span><span class="pay-pill no">車上信用卡感應 ❌</span><span class="pay-pill ok">現金 ✅</span></div>
                                 <div class="pay-rec">⭐ 建議：JR 與公車刷<b>iPhone Suica</b>（若去水族館又去天狗山搭滿 4 趟公車 ¥960，可買<b>小樽巴士 1 日券 ¥800</b>）；纜車於售票處刷卡或 Suica。</div>
+                            </div>
+                            <div class="addr-bi">
+                                <div class="jp-line">🇯🇵 〒047-0023 北海道小樽市最上2丁目16-15（小樽天狗山ロープウエイ）</div>
+                                <div class="en-line">🇬🇧 2-16-15 Mogami, Otaru, Hokkaido 047-0023</div>
+                                <div class="addr-btns">
+                                    <button type="button" class="taxi-btn js-taxi" data-jp-name="小樽天狗山ロープウエイ" data-jp-addr="〒047-0023 北海道小樽市最上2丁目16-15" data-en-addr="2-16-15 Mogami, Otaru, Hokkaido 047-0023" data-tel="0134-33-7381">🚕 給司機看（天狗山）</button>
+                                    <button type="button" class="copy-jp-btn js-copy" data-copy="〒047-0023 北海道小樽市最上2丁目16-15 小樽天狗山ロープウエイ">📋 複製日文</button>
+                                </div>
                             </div>
                             <div class="tip-box">💡 白天團客多，傍晚點燈至入夜人潮適中、雪景最出片！</div>
                         </div>
@@ -2239,8 +2456,16 @@
                     </details>
 
                     <div class="stay">
-                        <div class="name">🏨 Tmark City Hotel Sapporo Odori（續住）</div>
-                        📞 <a href="tel:+81112193300">+81 11-219-3300</a>　📍 <a href="https://www.google.com/maps/search/?api=1&query=Tmark+City+Hotel+Sapporo+Odori" target="_blank">地圖</a>
+                        <div class="name">🏨 Tmark City Hotel Sapporo Odori（Tマークシティホテル札幌大通｜續住）</div>
+                        <div class="addr-bi">
+                            <div class="jp-line">🇯🇵 〒060-0062 北海道札幌市中央区南2条西7丁目12-1（Tマークシティホテル札幌大通）</div>
+                            <div class="en-line">🇬🇧 <a href="https://www.google.com/maps/search/?api=1&query=Tmark+City+Hotel+Sapporo+Odori" target="_blank">Minami 2-jo Nishi 7-chome 12-1, Chuo-ku, Sapporo, Hokkaido 060-0062</a></div>
+                            <div class="addr-btns">
+                                <button type="button" class="taxi-btn js-taxi" data-jp-name="Tマークシティホテル札幌大通" data-jp-addr="〒060-0062 北海道札幌市中央区南2条西7丁目12-1" data-en-addr="Minami 2-jo Nishi 7-chome 12-1, Chuo-ku, Sapporo, Hokkaido 060-0062" data-tel="011-219-3300">🚕 給司機看（回飯店）</button>
+                                <button type="button" class="copy-jp-btn js-copy" data-copy="〒060-0062 北海道札幌市中央区南2条西7丁目12-1 Tマークシティホテル札幌大通">📋 複製日文</button>
+                            </div>
+                        </div>
+                        📞 <a href="tel:+81112193300">+81 11-219-3300</a>（011-219-3300）
                     </div>
                 </div>
             </div>
@@ -2314,8 +2539,16 @@
                         </div>
                     </div>
                     <div class="stay">
-                        <div class="name">🏨 Tmark City Hotel Sapporo Odori（續住・隔日 11:00 前退房）</div>
-                        📞 <a href="tel:+81112193300">+81 11-219-3300</a>　📍 <a href="https://www.google.com/maps/search/?api=1&query=Tmark+City+Hotel+Sapporo+Odori" target="_blank">地圖</a>
+                        <div class="name">🏨 Tmark City Hotel Sapporo Odori（Tマークシティホテル札幌大通｜續住・隔日 11:00 前退房）</div>
+                        <div class="addr-bi">
+                            <div class="jp-line">🇯🇵 〒060-0062 北海道札幌市中央区南2条西7丁目12-1（Tマークシティホテル札幌大通）</div>
+                            <div class="en-line">🇬🇧 <a href="https://www.google.com/maps/search/?api=1&query=Tmark+City+Hotel+Sapporo+Odori" target="_blank">Minami 2-jo Nishi 7-chome 12-1, Chuo-ku, Sapporo, Hokkaido 060-0062</a></div>
+                            <div class="addr-btns">
+                                <button type="button" class="taxi-btn js-taxi" data-jp-name="Tマークシティホテル札幌大通" data-jp-addr="〒060-0062 北海道札幌市中央区南2条西7丁目12-1" data-en-addr="Minami 2-jo Nishi 7-chome 12-1, Chuo-ku, Sapporo, Hokkaido 060-0062" data-tel="011-219-3300">🚕 給司機看（回飯店）</button>
+                                <button type="button" class="copy-jp-btn js-copy" data-copy="〒060-0062 北海道札幌市中央区南2条西7丁目12-1 Tマークシティホテル札幌大通">📋 複製日文</button>
+                            </div>
+                        </div>
+                        📞 <a href="tel:+81112193300">+81 11-219-3300</a>（011-219-3300）
                     </div>
                 </div>
             </div>
@@ -2349,6 +2582,14 @@
                                 <div class="pay-top"><span class="pay-fare">💴 地鐵 ¥210（或計程車約 ¥900–¥1,200）＋ JR 自由席 ¥1,230（u-Seat ＋¥840）</span><span class="pay-pill ok">iPhone Suica ✅</span><span class="pay-pill warn">信用卡感應 ⚠️ 僅地鐵可</span><span class="pay-pill ok">現金 ✅</span></div>
                                 <div class="pay-rec">⭐ 建議：地鐵＋JR 自由席皆用<b>iPhone Suica</b>直接逼最快（先確認餘額 ≥ ¥1,500）；若加購 u-Seat 指定席或搭計程車，改刷信用卡或付現。</div>
                             </div>
+                            <div class="addr-bi">
+                                <div class="jp-line">🇯🇵 〒060-0806 北海道札幌市北区北6条西4丁目（JR札幌駅｜拖大行李可搭計程車）</div>
+                                <div class="en-line">🇬🇧 Kita 6-jo Nishi 4-chome, Kita-ku, Sapporo, Hokkaido 060-0806 (JR Sapporo Station)</div>
+                                <div class="addr-btns">
+                                    <button type="button" class="taxi-btn js-taxi" data-jp-name="JR札幌駅（南口）" data-jp-addr="〒060-0806 北海道札幌市北区北6条西4丁目" data-en-addr="Kita 6-jo Nishi 4-chome, Kita-ku, Sapporo, Hokkaido 060-0806" data-tel="">🚕 給司機看（JR札幌駅）</button>
+                                    <button type="button" class="copy-jp-btn js-copy" data-copy="〒060-0806 北海道札幌市北区北6条西4丁目 JR札幌駅">📋 複製日文</button>
+                                </div>
+                            </div>
                         </div>
                         <div class="tl-item">
                             <span class="tl-time">上午～中午</span>
@@ -2359,6 +2600,14 @@
                             <span class="tl-time">12:30 報到・14:40 起飛</span>
                             <div class="tl-title">中華航空 CI 0131 返台（14:40–18:15）</div>
                             <p>新千歲機場 <strong>國際線航廈 3F</strong> 報到出發 ➜ 抵達桃園機場第 2 航廈。<a class="inline-live" href="https://www.hokkaido-airports.com/zh-tw/new-chitose/flight/today/" target="_blank" rel="noopener">✈️ 查今日航班</a></p>
+                            <div class="addr-bi">
+                                <div class="jp-line">🇯🇵 〒066-0012 北海道千歳市美々987-22（新千歳空港 国際線旅客ターミナルビル 3F）</div>
+                                <div class="en-line">🇬🇧 987-22 Bibi, Chitose, Hokkaido 066-0012 (New Chitose Airport International Terminal 3F)</div>
+                                <div class="addr-btns">
+                                    <button type="button" class="taxi-btn js-taxi" data-jp-name="新千歳空港 国際線ターミナル 3F" data-jp-addr="〒066-0012 北海道千歳市美々987-22" data-en-addr="987-22 Bibi, Chitose, Hokkaido 066-0012" data-tel="0123-23-0111">🚕 給司機看（機場國際線）</button>
+                                    <button type="button" class="copy-jp-btn js-copy" data-copy="〒066-0012 北海道千歳市美々987-22 新千歳空港国際線旅客ターミナルビル">📋 複製日文</button>
+                                </div>
+                            </div>
                             <div class="tip-box">💴 <strong>新千歲退稅動線：</strong><br>
                             ① <strong>託運前（國際線 3F）：</strong>帶免稅商品刷<strong>實體審查機台</strong>，或連專用 Wi-Fi <code>Customs_WiFi_For_TaxRefund</code> 用 Visit Japan Web 完成海關確認（亮綠燈再託運）。<br>
                             ② <strong>安檢後（69 號登機門旁）：</strong>退現金僅 <strong>CASH JAPAN</strong> 一處（支援 J-TaxRefund／Global Blue／JPrefund；<strong>PIE VAT／Ocean 須線上退款</strong>）。詳見 <a href="#sec-taxrefund" data-goto="sec-taxrefund">退稅攻略</a>。</div>
@@ -2432,6 +2681,14 @@
                         <p>膽振總鎮守，歷史悠久且境內壯觀。<span class="tag">🐚 一念発起みくじ（北寄貝籤）</span></p>
                         <div class="route">🚆/🚌 札幌站搭 JR 特急至「苫小牧站」（約 45 分鐘），轉道南巴士（錦岡線）至「神社前」，或計程車約 10 分鐘。</div>
                         <div class="pay-bar"><div class="pay-top"><span class="pay-fare">💴 JR 普通約 ¥1,700（特急約 ¥2,950）＋巴士約 ¥300</span><span class="pay-pill warn">Suica ⚠️ 僅JR普通</span><span class="pay-pill no">信用卡感應 ❌</span><span class="pay-pill ok">現金 ✅</span></div><div class="pay-rec">⭐ 建議：搭特急須先於售票機刷卡／付現買特急券，道南巴士備妥<b>現金</b>。</div></div>
+                        <div class="addr-bi">
+                            <div class="jp-line">🇯🇵 〒053-0035 北海道苫小牧市字高丘6-49（樽前山神社｜苫小牧站計程車約 10 分）</div>
+                            <div class="en-line">🇬🇧 6-49 Takaoka, Tomakomai, Hokkaido 053-0035</div>
+                            <div class="addr-btns">
+                                <button type="button" class="taxi-btn js-taxi" data-jp-name="樽前山神社（たるまえざんじんじゃ）" data-jp-addr="〒053-0035 北海道苫小牧市字高丘6-49" data-en-addr="6-49 Takaoka, Tomakomai, Hokkaido 053-0035" data-tel="0144-36-6661">🚕 給司機看</button>
+                                <button type="button" class="copy-jp-btn js-copy" data-copy="〒053-0035 北海道苫小牧市字高丘6-49 樽前山神社">📋 複製日文</button>
+                            </div>
+                        </div>
                         <div class="when">✅ 鄰近新千歲機場，彈性順遊參考</div>
                     </div>
                     <div class="shrine">
@@ -3126,6 +3383,27 @@
         </div>
     </div>
 
+    <!-- ===== 計程車司機專用日文地址放大卡 ===== -->
+    <div id="taxi-modal" class="modal-overlay" aria-hidden="true">
+        <div class="modal-box taxi-modal-box">
+            <div class="modal-header">
+                <div class="modal-title">🚕 給計程車司機看（日文地址）</div>
+                <button type="button" class="modal-close" id="close-taxi-modal" title="關閉">&times;</button>
+            </div>
+            <div class="taxi-card-body">
+                <div class="taxi-lead">運転手さんへ・ここまでお願いします</div>
+                <div class="taxi-jp-name" id="taxi-jp-name"></div>
+                <div class="taxi-jp-addr" id="taxi-jp-addr"></div>
+                <div class="taxi-en-addr" id="taxi-en-addr"></div>
+                <div class="taxi-tel" id="taxi-tel"></div>
+            </div>
+            <div class="taxi-modal-actions">
+                <button type="button" class="taxi-copy-main js-copy" id="taxi-copy-btn" data-copy="">📋 複製日文地址</button>
+                <button type="button" class="taxi-close-main" id="close-taxi-bottom">✕ 關閉</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         // 使用 jQuery 處理：右上角更新時間浮現、隱私密碼鎖定、卡片摺疊、區塊導覽、優惠券篩選、退稅分頁、檢查表、圖片放大
         $(function () {
@@ -3545,13 +3823,15 @@
                 scrollToEl($target);
             });
 
-            // ---------- 一鍵複製英文地址／取票代碼 ----------
+            // ---------- 一鍵複製英文地址／日文地址／取票代碼 ----------
             $(document).on("click", "#btn-copy-addr, .js-copy", function () {
                 var $btn = $(this);
-                var text = $btn.data("copy");
+                var text = $btn.attr("data-copy") || $btn.data("copy");
+                var origText = $btn.data("orig-text") || $btn.text();
+                $btn.data("orig-text", origText);
                 function done() {
                     $btn.addClass("copied").text("✅ 已複製");
-                    setTimeout(function () { $btn.removeClass("copied").text("📋 複製"); }, 2000);
+                    setTimeout(function () { $btn.removeClass("copied").text(origText); }, 2000);
                 }
                 if (navigator.clipboard && navigator.clipboard.writeText) {
                     navigator.clipboard.writeText(text).then(done, function () {
@@ -3560,6 +3840,36 @@
                 } else {
                     fallbackCopy(text); done();
                 }
+            });
+
+            // ---------- 計程車司機日文地址放大卡 ----------
+            function openTaxiModal(jpName, jpAddr, enAddr, tel) {
+                $("#taxi-jp-name").text(jpName || "");
+                $("#taxi-jp-addr").text(jpAddr || "");
+                $("#taxi-en-addr").text(enAddr || "").toggle(!!enAddr);
+                $("#taxi-tel").text(tel ? "📞 TEL: " + tel + "（車機導航可輸電話）" : "").toggle(!!tel);
+                var fullCopy = $.trim((jpAddr || "") + " " + (jpName || ""));
+                $("#taxi-copy-btn").attr("data-copy", fullCopy).data("copy", fullCopy);
+                $("#taxi-modal").addClass("is-active").attr("aria-hidden", "false");
+                $("body").css("overflow", "hidden");
+            }
+            function closeTaxiModal() {
+                $("#taxi-modal").removeClass("is-active").attr("aria-hidden", "true");
+                if (!$("#image-modal").hasClass("is-active") && !$("#privacy-modal").hasClass("is-active")) {
+                    $("body").css("overflow", "");
+                }
+            }
+            $(document).on("click", ".js-taxi", function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                openTaxiModal($(this).data("jp-name"), $(this).data("jp-addr"), $(this).data("en-addr"), $(this).data("tel"));
+            });
+            $("#close-taxi-modal, #close-taxi-bottom").on("click", function (e) {
+                e.preventDefault();
+                closeTaxiModal();
+            });
+            $("#taxi-modal").on("click", function (e) {
+                if ($(e.target).is("#taxi-modal")) closeTaxiModal();
             });
 
             function fallbackCopy(str) {
@@ -3690,6 +4000,7 @@
 
             $(document).on("keydown", function (e) {
                 if (e.key === "Escape") {
+                    if ($("#taxi-modal").hasClass("is-active")) closeTaxiModal();
                     if ($("#privacy-modal").hasClass("is-active")) closePrivacyModal();
                     if ($("#image-modal").hasClass("is-active")) closeModal();
                 }
