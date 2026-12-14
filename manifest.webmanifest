@@ -1,0 +1,26 @@
+{
+  "name": "2026 北海道六天五夜浪漫雪國之旅",
+  "short_name": "北海道 1214",
+  "description": "函館・札幌・小樽・美瑛富良野六天五夜行程、每日天氣降雪、JR運行狀態、優惠券與退稅離線手帳",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f8ff",
+  "theme_color": "#5b8ef4",
+  "lang": "zh-TW",
+  "icons": [
+    {
+      "src": "img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

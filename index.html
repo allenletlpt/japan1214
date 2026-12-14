@@ -5,6 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#5b8ef4">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="北海道 1214">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="img/icon-180.png">
     <title>2026 北海道六天五夜浪漫雪國之旅</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -297,6 +304,248 @@
         .chip span { font-size: .78rem; color: var(--muted); }
         .chip:hover { text-decoration: none; transform: translateY(-2px); box-shadow: 0 6px 14px rgba(91, 142, 244, .16); }
         .chip:active { transform: scale(.96); }
+        .chip.is-today {
+            position: relative;
+            background: linear-gradient(135deg, #fff5f8, #eef5ff);
+            border-color: var(--pink) !important;
+            box-shadow: 0 4px 14px rgba(255, 117, 151, .28);
+        }
+        .chip.is-today::after {
+            content: '📍今日';
+            position: absolute;
+            top: -9px;
+            right: -4px;
+            background: linear-gradient(135deg, #ff5e7e, #ff856d);
+            color: #fff;
+            font-size: .62rem;
+            font-weight: 900;
+            padding: 1px 6px;
+            border-radius: 999px;
+            line-height: 1.5;
+            box-shadow: 0 2px 6px rgba(255, 94, 126, .35);
+        }
+
+        /* ===== 離線提示＆即時交通／天氣看板 ===== */
+        .offline-banner {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: linear-gradient(135deg, #fff4d6, #ffe8cc);
+            border: 1.5px solid #ffd080;
+            color: #8a4b00;
+            border-radius: 14px;
+            padding: 8px 12px;
+            margin: 6px 0 10px;
+            font-size: .82rem;
+            font-weight: 700;
+            text-align: center;
+        }
+        .offline-banner.is-visible { display: flex; }
+
+        .live-board {
+            background: #fff;
+            border: 1.5px solid #dbe7ff;
+            border-radius: 18px;
+            padding: 10px 12px;
+            margin: 6px 0 12px;
+            box-shadow: var(--shadow);
+        }
+        .live-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+        .live-title {
+            font-size: .86rem;
+            font-weight: 900;
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .live-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        .live-act-btn {
+            background: #f2f7ff;
+            border: 1px solid #cfe0ff;
+            color: var(--accent-dark);
+            border-radius: 999px;
+            padding: 3px 9px;
+            font-size: .74rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background .15s, transform .15s;
+        }
+        .live-act-btn:active { transform: scale(.96); }
+        .live-act-btn.is-today-btn {
+            background: linear-gradient(135deg, #ff5e7e, #ff856d);
+            border-color: transparent;
+            color: #fff;
+        }
+        .live-act-btn.is-ready {
+            background: #e6f9f0;
+            border-color: #aee8cc;
+            color: #137a4b;
+        }
+        .live-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #f6f9ff;
+            border: 1px solid #d9e6ff;
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: .78rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            transition: transform .15s, border-color .2s;
+        }
+        .live-pill:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-1px); }
+        .live-pill.jr { background: #eefbf4; border-color: #a9e6c6; color: #116e43; }
+        .live-pill.snow { background: #fff2f5; border-color: #ffc2d1; color: #c42343; }
+        .live-meta {
+            margin-top: 6px;
+            font-size: .73rem;
+            color: var(--muted);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+        }
+
+        /* ===== 每日天氣・降雪・體感條 ===== */
+        .wx-bar {
+            margin-top: 10px;
+            background: linear-gradient(135deg, #eef7ff, #f6f3ff);
+            border: 1.5px solid #cfe4ff;
+            border-radius: 14px;
+            padding: 9px 11px;
+            font-size: .82rem;
+            color: var(--primary);
+        }
+        .wx-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 5px;
+        }
+        .wx-loc { font-weight: 900; font-size: .86rem; }
+        .wx-src {
+            font-size: .7rem;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 999px;
+            background: #e2eeff;
+            color: #3657b0;
+        }
+        .wx-src.is-live { background: #d4f7e5; color: #137a4b; }
+        .wx-src.is-cache { background: #fff1d6; color: #9c5b00; }
+        .wx-metrics {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 5px;
+        }
+        .wx-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            background: #fff;
+            border: 1px solid #dce8ff;
+            border-radius: 999px;
+            padding: 2px 8px;
+            font-size: .76rem;
+            font-weight: 700;
+            color: #33415c;
+        }
+        .wx-pill.feels { background: #eef6ff; border-color: #bcd9ff; color: #1a56b0; }
+        .wx-pill.snow { background: #f3f0ff; border-color: #d6ccff; color: #5b3cc4; }
+        .wx-pill.alert { background: #ffe8ec; border-color: #ffbdca; color: #be2543; }
+
+        .card.is-today {
+            border-color: #ff9ab5;
+            box-shadow: 0 8px 24px rgba(255, 117, 151, .18);
+        }
+        .today-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff5e7e, #ff856d);
+            color: #fff;
+            font-size: .68rem;
+            font-weight: 900;
+            padding: 1px 7px;
+            border-radius: 999px;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+
+        .inline-live {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            background: #eefbf4;
+            border: 1px solid #a9e6c6;
+            color: #116e43;
+            font-size: .75rem;
+            font-weight: 700;
+            padding: 1px 8px;
+            border-radius: 999px;
+            margin-left: 4px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .inline-live:hover { text-decoration: none; background: #def7ea; }
+        .inline-live.snow { background: #fff2f5; border-color: #ffc2d1; color: #c42343; }
+
+        /* ===== 大雪停駛備案卡片 ===== */
+        .snow-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 9px;
+            margin-top: 8px;
+        }
+        .snow-plan {
+            background: #fbfdff;
+            border: 1.5px solid #dbe7ff;
+            border-left: 5px solid #5b8ef4;
+            border-radius: 14px;
+            padding: 10px 12px;
+            font-size: .88rem;
+            line-height: 1.6;
+        }
+        .snow-plan.high { border-left-color: #ff5c77; background: #fff9fa; }
+        .snow-plan h4 { margin: 0 0 5px; font-size: .95rem; color: var(--primary); }
+        .snow-plan ul { margin: 0; padding-left: 18px; }
+        .snow-plan li { margin-bottom: 4px; }
+
+        .pwa-tip {
+            display: none;
+            margin-top: 8px;
+            background: #f2f8ff;
+            border: 1.5px dashed #9fc2ff;
+            border-radius: 12px;
+            padding: 8px 11px;
+            font-size: .8rem;
+            color: #2f4b82;
+            line-height: 1.55;
+        }
+        .pwa-tip.is-shown { display: block; }
 
         /* ===== 區塊標題 ===== */
         .section {
@@ -1507,6 +1756,7 @@
             .tabs { grid-template-columns: repeat(4, 1fr); }
             .plat-matrix { grid-template-columns: 1fr 1fr; }
             .transit-grid { grid-template-columns: 1fr 1fr; }
+            .snow-grid { grid-template-columns: 1fr 1fr; }
             .checklist { grid-template-columns: 1fr 1fr; }
             .drug-fee-list { grid-template-columns: 1fr 1fr; }
             .card-head { padding: 14px 16px; }
@@ -1530,8 +1780,8 @@
             <button type="button" class="update-badge" id="update-badge" title="點擊切換完整更新時間">
                 <span class="ub-dot" aria-hidden="true"></span>
                 <span>🕒</span>
-                <span class="ub-short">更新 <time datetime="2026-12-13T23:18:00+08:00">12/13 23:18</time></span>
-                <span class="ub-full">更新：<time datetime="2026-12-13T23:18:00+08:00">2026/12/13 23:18（台灣時間）</time></span>
+                <span class="ub-short">更新 <time datetime="2026-12-14T08:24:00+08:00">12/14 08:24</time></span>
+                <span class="ub-full">更新：<time datetime="2026-12-14T08:24:00+08:00">2026/12/14 08:24（台灣時間）</time></span>
             </button>
             <div class="snowflakes" aria-hidden="true">
                 <span>❄️</span><span>❅</span><span>✦</span><span>❄️</span><span>❆</span><span>✧</span>
@@ -1547,7 +1797,7 @@
                 <div class="flight">
                     <div class="lbl">🛬 回程 12/19 (六)</div>
                     <div class="time">14:40 ➜ 18:15</div>
-                    札幌 T1 ➜ 桃園 T2<br>中華航空 CI 0131
+                    新千歲 國際線航廈 3F ➜ 桃園 T2<br>中華航空 CI 0131
                 </div>
             </div>
             <div class="flight airport-transfer">
@@ -1563,13 +1813,46 @@
 
         <!-- ===== 行程總覽（點擊直接跳到該日） ===== -->
         <nav class="chips" aria-label="每日行程快速跳轉">
-            <a class="chip" data-goto="day1"><b>D1</b><span>12/14 函館</span></a>
-            <a class="chip" data-goto="day2"><b>D2</b><span>12/15 函館</span></a>
-            <a class="chip" data-goto="day3"><b>D3</b><span>12/16 札幌</span></a>
-            <a class="chip" data-goto="day4"><b>D4</b><span>12/17 小樽</span></a>
-            <a class="chip" data-goto="day5"><b>D5</b><span>12/18 美瑛</span></a>
-            <a class="chip" data-goto="day6"><b>D6</b><span>12/19 返台</span></a>
+            <a class="chip" data-goto="day1" data-date="2026-12-14"><b>D1</b><span>12/14 函館</span></a>
+            <a class="chip" data-goto="day2" data-date="2026-12-15"><b>D2</b><span>12/15 函館</span></a>
+            <a class="chip" data-goto="day3" data-date="2026-12-16"><b>D3</b><span>12/16 札幌</span></a>
+            <a class="chip" data-goto="day4" data-date="2026-12-17"><b>D4</b><span>12/17 小樽</span></a>
+            <a class="chip" data-goto="day5" data-date="2026-12-18"><b>D5</b><span>12/18 美瑛</span></a>
+            <a class="chip" data-goto="day6" data-date="2026-12-19"><b>D6</b><span>12/19 返台</span></a>
         </nav>
+
+        <!-- ===== 離線狀態提示 ===== -->
+        <div class="offline-banner" id="offline-banner" role="status">
+            📡 目前為離線模式・行程、優惠券條碼、退稅攻略與已快取天氣皆可正常瀏覽
+        </div>
+
+        <!-- ===== 即時運行狀態＆天氣／離線快捷看板 ===== -->
+        <div class="live-board" id="live-board">
+            <div class="live-top">
+                <div class="live-title">🚦 即時交通運行＆雪國工具列</div>
+                <div class="live-actions">
+                    <button type="button" class="live-act-btn is-today-btn" id="btn-goto-today" data-goto="day1">📍 今日行程</button>
+                    <button type="button" class="live-act-btn" id="btn-refresh-wx">🔄 更新天氣</button>
+                    <button type="button" class="live-act-btn" id="btn-pwa-install">📲 離線安裝</button>
+                </div>
+            </div>
+            <div class="live-links">
+                <a class="live-pill jr" href="https://www3.jrhokkaido.co.jp/webunkou/index_tc.html" target="_blank" rel="noopener">🚆 JR北海道即時運行（繁中）</a>
+                <a class="live-pill jr" href="https://www3.jrhokkaido.co.jp/trainlocation/index_tc.html" target="_blank" rel="noopener">📍 JR列車即時位置</a>
+                <a class="live-pill" href="https://334.co.jp/cht/" target="_blank" rel="noopener">🚡 函館山纜車＋即時影像</a>
+                <a class="live-pill" href="https://www.hokkaido-airports.com/zh-tw/new-chitose/flight/today/" target="_blank" rel="noopener">✈️ 新千歲今日航班</a>
+                <a class="live-pill snow" href="#card-snow-backup" data-goto="card-snow-backup">❄️ 大雪停駛備案 ➜</a>
+            </div>
+            <div class="live-meta">
+                <span id="wx-status-text">🌤️ 每日天氣載入中（含降雪量＆體感溫度）…</span>
+                <span id="pwa-status-text">📦 離線快取準備中</span>
+            </div>
+            <div class="pwa-tip" id="pwa-tip">
+                📱 <strong>加入主畫面即可像 App 一樣離線使用（搭機／沒訊號也能看行程與優惠券條碼）：</strong><br>
+                ・<strong>iPhone Safari：</strong>點底部「分享」鈕 ⬆️ ➜ 選擇「<strong>加入主畫面</strong>」➜ 點右上「新增」。<br>
+                ・<strong>Android Chrome：</strong>點右上「⋮」選單 ➜「<strong>安裝應用程式</strong>」或「加入主畫面」。
+            </div>
+        </div>
 
         <!-- ================================================= -->
         <!-- 🗓️ 每日行程 -->
@@ -1599,6 +1882,14 @@
                     <span class="arrow">▼</span>
                 </div>
                 <div class="card-body">
+                    <div class="wx-bar" id="wx-day1">
+                        <div class="wx-head"><span class="wx-loc">🌨️ 函館｜12/14 雨夾雪／短暫濕雪</span><span class="wx-src">參考預報</span></div>
+                        <div class="wx-metrics">
+                            <span class="wx-pill">🌡️ -1°C ～ 4°C</span>
+                            <span class="wx-pill feels">🥶 體感 -6°C ～ 0°C</span>
+                            <span class="wx-pill snow">❄️ 降雪 約 2 cm・機率 60%</span>
+                        </div>
+                    </div>
                     <div class="tl">
                         <div class="tl-item">
                             <span class="tl-time">傍晚 16:30</span>
@@ -1669,6 +1960,14 @@
                     <span class="arrow">▼</span>
                 </div>
                 <div class="card-body">
+                    <div class="wx-bar" id="wx-day2">
+                        <div class="wx-head"><span class="wx-loc">⛅ 函館｜12/15 多雲時晴</span><span class="wx-src">參考預報</span></div>
+                        <div class="wx-metrics">
+                            <span class="wx-pill">🌡️ -2°C ～ 4°C</span>
+                            <span class="wx-pill feels">🥶 體感 -7°C ～ 0°C</span>
+                            <span class="wx-pill snow">❄️ 降雪 約 0.5 cm・機率 20%</span>
+                        </div>
+                    </div>
                     <div class="tl">
                         <div class="tl-item">
                             <span class="tl-time">早晨</span>
@@ -1715,7 +2014,7 @@
                                 <div class="pay-top"><span class="pay-fare">💴 纜車往復 ¥1,800（單程 ¥1,200）</span><span class="pay-pill ok">iPhone Suica ✅</span><span class="pay-pill warn">信用卡 ⚠️ 窗口刷卡</span><span class="pay-pill ok">現金 ✅</span></div>
                                 <div class="pay-rec">⭐ 建議：確認無起霧後於售票處／機台用<b>信用卡或 iPhone Suica</b>購票（閘門不支援信用卡直接感應）。</div>
                             </div>
-                            <div class="tip-box">🌫️ 山頂易起大霧，出發前先看即時影像；天氣不佳可改其他夜景行程。</div>
+                            <div class="tip-box">🌫️ 山頂易起大霧，出發前先查 <a class="inline-live" href="https://334.co.jp/cht/" target="_blank" rel="noopener">🚡 纜車運行＆即時影像</a>；大霧停駛看 <a class="inline-live snow" href="#card-snow-backup" data-goto="card-snow-backup">❄️ 函館備案</a>。</div>
                         </div>
                     </div>
                     <div class="stay">
@@ -1736,6 +2035,14 @@
                     <span class="arrow">▼</span>
                 </div>
                 <div class="card-body">
+                    <div class="wx-bar" id="wx-day3">
+                        <div class="wx-head"><span class="wx-loc">⛅ 札幌｜12/16 多雲偶飄雪</span><span class="wx-src">參考預報</span></div>
+                        <div class="wx-metrics">
+                            <span class="wx-pill">🌡️ -4°C ～ 2°C</span>
+                            <span class="wx-pill feels">🥶 體感 -9°C ～ -3°C</span>
+                            <span class="wx-pill snow">❄️ 降雪 約 1 cm・機率 30%</span>
+                        </div>
+                    </div>
                     <div class="tl">
                         <div class="tl-item">
                             <span class="tl-time">早晨</span>
@@ -1747,7 +2054,8 @@
                             <div class="tl-title">JR 特急北斗 7 號（Hokuto 7）：函館 ➜ 札幌</div>
                             <p>退房後出發，沿途欣賞內浦灣海景與雪景（大人 2 人・指定座席）。</p>
                             <div class="route">📍 函館（10:05 發）➜ 札幌（14:01 到，車程約 3 小時 56 分）<br>
-                            ℹ️ 不需要註冊 IC 卡（建議 12/14 或 12/15 提前於 JR 函館站指定席售票機取票，並備妥原刷卡實體信用卡）。</div>
+                            ℹ️ 不需要註冊 IC 卡（建議 12/14 或 12/15 提前於 JR 函館站指定席售票機取票，並備妥原刷卡實體信用卡）。<br>
+                            <a class="inline-live" href="https://www3.jrhokkaido.co.jp/webunkou/index_tc.html" target="_blank" rel="noopener">🚆 查 JR 北斗號即時運行</a><a class="inline-live snow" href="#card-snow-backup" data-goto="card-snow-backup">❄️ 停駛／延誤備案</a></div>
                             <div class="pay-bar">
                                 <div class="pay-top"><span class="pay-fare">💴 已預訂指定席（參考約 ¥9,440/人）</span><span class="pay-pill no">iPhone Suica ❌ 跨區不適用</span><span class="pay-pill ok">信用卡 ✅ 已預付</span></div>
                                 <div class="pay-rec">⭐ 建議：免現場付款，憑<b>原刷卡實體信用卡＋QR 碼</b>提前於售票機領紙本車票。</div>
@@ -1844,13 +2152,21 @@
                     <span class="arrow">▼</span>
                 </div>
                 <div class="card-body">
+                    <div class="wx-bar" id="wx-day4">
+                        <div class="wx-head"><span class="wx-loc">🌨️ 小樽｜12/17 多雲偶陣雪</span><span class="wx-src">參考預報</span></div>
+                        <div class="wx-metrics">
+                            <span class="wx-pill">🌡️ -5°C ～ 1°C</span>
+                            <span class="wx-pill feels">🥶 體感 -10°C ～ -4°C</span>
+                            <span class="wx-pill snow">❄️ 降雪 約 3 cm・機率 50%</span>
+                        </div>
+                    </div>
                     <div class="tl">
                         <div class="tl-item">
                             <span class="tl-time">09:30 上午・神社</span>
                             <div class="tl-title"><a href="https://www.google.com/maps/search/?api=1&query=小樽住吉神社" target="_blank">小樽住吉神社</a></div>
                             <p>小樽總鎮守，社務所 09:00 開門，早晨人少好拍巨大鳥居與紅燈籠參道。</p>
                             <span class="tag">🐟 蝦夷神籤：日進月歩みくじ（釣鯡魚籤）</span>
-                            <div class="route">🚆 08:45 左右從札幌站搭 JR 快速 Airport（往小樽）至「南小樽」（約 32 分鐘），步行 8–10 分鐘。</div>
+                            <div class="route">🚆 08:45 左右從札幌站搭 JR 快速 Airport（往小樽）至「南小樽」（約 32 分鐘），步行 8–10 分鐘。<a class="inline-live" href="https://www3.jrhokkaido.co.jp/webunkou/index_tc.html" target="_blank" rel="noopener">🚆 查 JR 運行</a><a class="inline-live snow" href="#card-snow-backup" data-goto="card-snow-backup">❄️ 大雪備案</a></div>
                             <div class="pay-bar">
                                 <div class="pay-top"><span class="pay-fare">💴 地鐵 ¥210 ＋ JR 單程 ¥800</span><span class="pay-pill ok">iPhone Suica ✅</span><span class="pay-pill no">JR 信用卡感應 ❌</span><span class="pay-pill ok">現金 ✅</span></div>
                                 <div class="pay-rec">⭐ 建議：全程用<b>iPhone Suica</b>直接逼進出站最快（JR 改札機不可感應信用卡，售票機買紙票才可刷卡）。</div>
@@ -1940,6 +2256,14 @@
                     <span class="arrow">▼</span>
                 </div>
                 <div class="card-body">
+                    <div class="wx-bar" id="wx-day5">
+                        <div class="wx-head"><span class="wx-loc">❄️ 美瑛・富良野｜12/18 嚴寒陰有雪</span><span class="wx-src">參考預報</span></div>
+                        <div class="wx-metrics">
+                            <span class="wx-pill">🌡️ -12°C ～ -3°C</span>
+                            <span class="wx-pill alert">🥶 體感 -17°C ～ -8°C</span>
+                            <span class="wx-pill alert">❄️ 降雪 約 6 cm・機率 70%</span>
+                        </div>
+                    </div>
                     <div class="tl">
                         <div class="tl-item">
                             <span class="tl-time">09:30 去程出發</span>
@@ -2007,12 +2331,20 @@
                     <span class="arrow">▼</span>
                 </div>
                 <div class="card-body">
+                    <div class="wx-bar" id="wx-day6">
+                        <div class="wx-head"><span class="wx-loc">🌨️ 札幌・新千歲｜12/19 多雲有陣雪</span><span class="wx-src">參考預報</span></div>
+                        <div class="wx-metrics">
+                            <span class="wx-pill">🌡️ -6°C ～ 0°C</span>
+                            <span class="wx-pill alert">🥶 體感 -11°C ～ -5°C</span>
+                            <span class="wx-pill snow">❄️ 降雪 約 4 cm・機率 60%</span>
+                        </div>
+                    </div>
                     <div class="tl">
                         <div class="tl-item">
                             <span class="tl-time">睡飽・10:00 前退房</span>
                             <div class="tl-title">Tmark City Hotel Sapporo Odori 睡飽退房，直奔新千歲機場</div>
                             <p>悠閒整理行李後直接前往機場（最晚 11:00 退房，建議 09:30–10:00 出發），把充裕時間全留給新千歲機場逛街血拚、吃午餐與出境退稅。</p>
-                            <div class="route">🚆 飯店步行至「大通站」搭地鐵（或計程車約 7 分鐘）至 JR 札幌站，轉乘「JR 快速 Airport」約 37 分鐘直達「新千歲機場站」。</div>
+                            <div class="route">🚆 飯店步行至「大通站」搭地鐵（或計程車約 7 分鐘）至 JR 札幌站，轉乘「JR 快速 Airport」約 37 分鐘直達「新千歲機場站」。<a class="inline-live" href="https://www3.jrhokkaido.co.jp/webunkou/index_tc.html" target="_blank" rel="noopener">🚆 查 JR 運行</a><a class="inline-live snow" href="#card-snow-backup" data-goto="card-snow-backup">❄️ JR 停駛備案</a></div>
                             <div class="pay-bar">
                                 <div class="pay-top"><span class="pay-fare">💴 地鐵 ¥210（或計程車約 ¥900–¥1,200）＋ JR 自由席 ¥1,230（u-Seat ＋¥840）</span><span class="pay-pill ok">iPhone Suica ✅</span><span class="pay-pill warn">信用卡感應 ⚠️ 僅地鐵可</span><span class="pay-pill ok">現金 ✅</span></div>
                                 <div class="pay-rec">⭐ 建議：地鐵＋JR 自由席皆用<b>iPhone Suica</b>直接逼最快（先確認餘額 ≥ ¥1,500）；若加購 u-Seat 指定席或搭計程車，改刷信用卡或付現。</div>
@@ -2026,7 +2358,7 @@
                         <div class="tl-item">
                             <span class="tl-time">12:30 報到・14:40 起飛</span>
                             <div class="tl-title">中華航空 CI 0131 返台（14:40–18:15）</div>
-                            <p>新千歲（札幌）第 1 航廈國際線報到出發 ➜ 抵達桃園機場第 2 航廈。</p>
+                            <p>新千歲機場 <strong>國際線航廈 3F</strong> 報到出發 ➜ 抵達桃園機場第 2 航廈。<a class="inline-live" href="https://www.hokkaido-airports.com/zh-tw/new-chitose/flight/today/" target="_blank" rel="noopener">✈️ 查今日航班</a></p>
                             <div class="tip-box">💴 <strong>新千歲退稅動線：</strong><br>
                             ① <strong>託運前（國際線 3F）：</strong>帶免稅商品刷<strong>實體審查機台</strong>，或連專用 Wi-Fi <code>Customs_WiFi_For_TaxRefund</code> 用 Visit Japan Web 完成海關確認（亮綠燈再託運）。<br>
                             ② <strong>安檢後（69 號登機門旁）：</strong>退現金僅 <strong>CASH JAPAN</strong> 一處（支援 J-TaxRefund／Global Blue／JPrefund；<strong>PIE VAT／Ocean 須線上退款</strong>）。詳見 <a href="#sec-taxrefund" data-goto="sec-taxrefund">退稅攻略</a>。</div>
@@ -2182,6 +2514,65 @@
                             <div class="tc-head"><span class="tc-name">🚌 小樽中央巴士（＋Klook專車）</span><span class="tc-day">Day 4／5</span></div>
                             <div class="pay-top"><span class="pay-fare">💴 巴士 ¥240／趟・Klook 已預付</span><span class="pay-pill ok">Suica ✅</span><span class="pay-pill no">信用卡感應 ❌</span><span class="pay-pill ok">現金 ✅</span></div>
                             <div class="pay-rec">⭐ 建議：小樽公車用<b>iPhone Suica</b>上下車各感應一次（搭滿 4 趟才買 1 日券 ¥800）；Day 5 一日遊出示 Klook 憑證。</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" id="card-snow-backup">
+                <div class="card-head">
+                    <div class="badge emoji">❄️</div>
+                    <div class="card-title">
+                        <div class="t">大雪・交通停駛緊急備案行程（點此展開）</div>
+                        <div class="d">JR 北斗號／小樽線／新千歲停駛・暴風雪全室內替代方案</div>
+                    </div>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="card-body">
+                    <div class="info-bar red" style="margin-top:8px;">
+                        🚨 <strong>暴風雪 30 秒應變口訣：</strong><br>
+                        ① 先開 <a href="https://www3.jrhokkaido.co.jp/webunkou/index_tc.html" target="_blank" rel="noopener"><strong>JR 北海道即時運行（繁中）</strong></a>：看到「<strong>運休</strong>」＝確定停駛、「<strong>運転見合わせ</strong>」＝暫停評估、「<strong>遅延</strong>」＝延誤。<br>
+                        ② 若前晚大雪（降雪 &gt; 10cm 或強風警報），隔日務必<strong>提早 1.5–2 小時出門</strong>並改走下列備案！
+                    </div>
+                    <div class="snow-grid">
+                        <div class="snow-plan">
+                            <h4>🏔️ Day 1–2 函館｜纜車停駛／風雪過大</h4>
+                            <ul>
+                                <li><strong>函館山纜車因強風大霧停駛：</strong>先查 <a href="https://334.co.jp/cht/" target="_blank" rel="noopener">官網即時影像</a>；停駛改登<strong>五稜郭塔室內展望台</strong>、逛<strong>金森紅磚倉庫室內商場</strong>＋函館明治館，或回 Century Marina 泡頂樓無邊際溫泉。</li>
+                                <li><strong>函館市電延誤：</strong>函館主要景點車程多在 10 分鐘內，直接改搭計程車最省體力。</li>
+                            </ul>
+                        </div>
+                        <div class="snow-plan high">
+                            <h4>🚆 Day 3 函館 ➜ 札幌｜JR 北斗號停駛／延誤（高風險）</h4>
+                            <ul>
+                                <li><strong>替代交通 A｜高速はこだて号巴士：</strong>函館站前 ➜ 札幌站前約 5.5 小時（¥3,530–¥5,990，<strong>全預約制・不可用 Suica</strong>，須先確認高速路未封閉）。</li>
+                                <li><strong>替代交通 B｜國內線航班：</strong>函館 ➜ 札幌丘珠（HAC/JAL）或新千歲（ANA）約 40 分鐘，暴風雪比鐵路穩但位少須速搶。</li>
+                                <li><strong>確定滯留函館：</strong>至 JR 函館站綠色窗口辦停駛全額退票／改班，並電聯 Tmark 飯店（<a href="tel:+81112193300">+81 11-219-3300</a>）告知延遲入住。</li>
+                                <li><strong>延誤錯過白色戀人 16:30 最後入場：</strong>改只看 <strong>16:00–19:00 免費戶外點燈</strong>，或走<strong>全室內地下街方案</strong>（JR 札幌站大丸／Stellar Place ➜ Chi-Ka-Ho 地下道 ➜ 狸小路有頂棚商店街＋湯咖哩）。</li>
+                            </ul>
+                        </div>
+                        <div class="snow-plan">
+                            <h4>🐧 Day 4 小樽｜JR 停駛／水族館公車停駛</h4>
+                            <ul>
+                                <li><strong>JR 停駛但高速路通：</strong>改搭<strong>高速おたる号</strong>巴士（札幌站前／大通 ➜ 小樽站前約 60 分、單程 <strong>¥730</strong>，免預約，支援 <strong>iPhone Suica／現金／部分信用卡感應</strong>）。</li>
+                                <li><strong>暴風雪改留札幌「全室內看企鵝＋血拚」：</strong>步行 4 分鐘去狸小路 <strong>AOAO SAPPORO 都市型水族館</strong>（moyuk SAPPORO 4–6F，室內就有企鵝！）➜ <strong>札幌地下街 Aurora／Pole Town</strong> ➜ <strong>Sapporo Factory 紅磚室內中庭</strong> ➜ 大丸／BicCamera 採購。</li>
+                            </ul>
+                        </div>
+                        <div class="snow-plan">
+                            <h4>🌲 Day 5 美瑛富良野｜Klook 一日遊取消</h4>
+                            <ul>
+                                <li>出發前晚密切注意 Klook App／Email（暴風雪取消會全額退費）。</li>
+                                <li><strong>備案：</strong>若 Day 4 小樽沒去成改今天補去；否則改逛<strong>三井 Outlet Park 札幌北廣島（全室內！退稅走 PIE VAT）</strong>、<strong>二條市場海鮮丼</strong>、<strong>JR Tower T38 室內展望台</strong>或狸小路藥妝掃貨。</li>
+                            </ul>
+                        </div>
+                        <div class="snow-plan high">
+                            <h4>✈️ Day 6 返台｜JR 快速 Airport 停駛（最關鍵！）</h4>
+                            <ul>
+                                <li><strong>黃金準則：</strong>前晚下大雪務必<strong>提早至 08:00–08:30 退房出發</strong>，寧可早到機場逛全室內國內線！</li>
+                                <li><strong>替代交通 A｜新千歲機場聯絡巴士（¥1,500）：</strong>於<strong>大通西3／薄野／札幌站前</strong>排隊上車，車程約 70–90 分鐘（大雪塞車須留 2 小時）。⚠️ <strong>中央巴士（紅條）可刷 Suica</strong>；<strong>北都交通（綠黃）僅收現金／信用卡感應（不吃 Suica）</strong>。</li>
+                                <li><strong>替代交通 B｜計程車直衝機場：</strong>若巴士大排長龍且高速路仍通，直接搭定額計程車（約 50–70 分、約 ¥15,000–¥18,000），比錯過班機划算！</li>
+                                <li><strong>同步查班機：</strong>開啟 <a href="https://www.hokkaido-airports.com/zh-tw/new-chitose/flight/today/" target="_blank" rel="noopener">新千歲今日航班</a> 確認華航 CI 0131 狀態，並預留時間至<strong>國際線航廈 3F</strong> 辦海關退稅。</li>
+                            </ul>
                         </div>
                     </div>
                 </div>
@@ -2896,8 +3287,236 @@
                 setCard($card, !$card.hasClass("open"));
             });
 
-            // 預設展開 Day 1
-            $("#day1").addClass("open").children(".card-body").show();
+            // ---------- 自動定位今日行程（依日本時間 Asia/Tokyo） ----------
+            var TRIP_DAYS = {
+                "2026-12-14": { id: "day1", label: "D1 函館" },
+                "2026-12-15": { id: "day2", label: "D2 函館" },
+                "2026-12-16": { id: "day3", label: "D3 札幌" },
+                "2026-12-17": { id: "day4", label: "D4 小樽" },
+                "2026-12-18": { id: "day5", label: "D5 美瑛" },
+                "2026-12-19": { id: "day6", label: "D6 返台" }
+            };
+
+            function getJapanDateStr() {
+                try {
+                    return new Intl.DateTimeFormat("en-CA", {
+                        timeZone: "Asia/Tokyo",
+                        year: "numeric",
+                        month: "2-digit",
+                        day: "2-digit"
+                    }).format(new Date());
+                } catch (err) {
+                    var d = new Date(Date.now() + 9 * 3600 * 1000);
+                    return d.toISOString().slice(0, 10);
+                }
+            }
+
+            (function initTodayItinerary() {
+                var params = new URLSearchParams(window.location.search);
+                var forcedDay = params.get("day");
+                var todayStr = getJapanDateStr();
+                var todayInfo = TRIP_DAYS[todayStr] || null;
+                var targetId = "day1";
+
+                if (forcedDay && /^day[1-6]$/.test(forcedDay)) {
+                    targetId = forcedDay;
+                    $.each(TRIP_DAYS, function (k, v) {
+                        if (v.id === forcedDay) todayInfo = v;
+                    });
+                } else if (todayInfo) {
+                    targetId = todayInfo.id;
+                }
+
+                var $targetCard = $("#" + targetId);
+                $targetCard.addClass("open").children(".card-body").show();
+
+                if (todayInfo) {
+                    $targetCard.addClass("is-today");
+                    $targetCard.find(".card-title .t").first().append('<span class="today-tag">✨ 今日行程</span>');
+                    $('.chip[data-goto="' + todayInfo.id + '"]').addClass("is-today");
+                    $("#btn-goto-today").attr("data-goto", todayInfo.id).data("goto", todayInfo.id).text("📍 今日（" + todayInfo.label + "）");
+                } else {
+                    $("#btn-goto-today").attr("data-goto", "day1").data("goto", "day1").text("📍 行程 Day 1");
+                }
+
+                // 若無指定 #hash，且今日為 Day 2～Day 6（或指定 ?day=），自動平滑捲動至今日行程
+                if (!window.location.hash && ((todayInfo && todayInfo.id !== "day1") || forcedDay)) {
+                    setTimeout(function () {
+                        if ($targetCard.length) {
+                            $("html, body").stop().animate({ scrollTop: $targetCard.offset().top - 10 }, 450);
+                        }
+                    }, 320);
+                }
+            })();
+
+            // ---------- 每日天氣・降雪・體感溫度（Open-Meteo 即時＋localStorage 離線快取） ----------
+            var WX_CACHE_KEY = "hokkaido2026_weatherCache_v1";
+            var WX_DAY_CONFIG = [
+                { dayId: "day1", locIdx: 0, date: "2026-12-14", label: "函館｜12/14" },
+                { dayId: "day2", locIdx: 0, date: "2026-12-15", label: "函館｜12/15" },
+                { dayId: "day3", locIdx: 1, date: "2026-12-16", label: "札幌｜12/16" },
+                { dayId: "day4", locIdx: 2, date: "2026-12-17", label: "小樽｜12/17" },
+                { dayId: "day5", locIdx: 3, date: "2026-12-18", label: "美瑛・富良野｜12/18" },
+                { dayId: "day6", locIdx: 4, date: "2026-12-19", label: "札幌・新千歲｜12/19" }
+            ];
+
+            function describeWmo(code) {
+                if (code === 0) return { ic: "☀️", txt: "晴朗" };
+                if (code === 1 || code === 2) return { ic: "⛅", txt: "多雲時晴" };
+                if (code === 3) return { ic: "☁️", txt: "陰天" };
+                if (code === 45 || code === 48) return { ic: "🌫️", txt: "起霧／結霜" };
+                if (code >= 51 && code <= 67) return { ic: "🌧️", txt: "降雨／雨夾雪" };
+                if ((code >= 71 && code <= 77) || code === 85 || code === 86) return { ic: "❄️", txt: code >= 75 || code === 86 ? "大雪／陣雪" : "降雪／飄雪" };
+                if (code >= 80 && code <= 82) return { ic: "🌦️", txt: "陣雨／濕雪" };
+                if (code >= 95) return { ic: "⛈️", txt: "雷雪／強風雪" };
+                return { ic: "🌨️", txt: "多雲偶雪" };
+            }
+
+            function renderWeatherPayload(payload, isLive) {
+                if (!payload || !payload.days) return;
+                $.each(WX_DAY_CONFIG, function (_, cfg) {
+                    var item = payload.days[cfg.dayId];
+                    if (!item) return;
+                    var w = describeWmo(item.code);
+                    var tMin = Math.round(item.tMin);
+                    var tMax = Math.round(item.tMax);
+                    var fMin = Math.round(item.fMin);
+                    var fMax = Math.round(item.fMax);
+                    var snow = Math.round((item.snow || 0) * 10) / 10;
+                    var pop = item.pop != null ? Math.round(item.pop) : null;
+                    var feelsCls = fMin <= -10 ? "wx-pill alert" : "wx-pill feels";
+                    var snowCls = snow >= 5 ? "wx-pill alert" : "wx-pill snow";
+                    var snowTxt = "❄️ 降雪 " + snow + " cm" + (pop !== null ? "・機率 " + pop + "%" : "");
+                    var srcCls = isLive ? "wx-src is-live" : "wx-src is-cache";
+                    var srcTxt = isLive ? "即時預報" : "離線快取";
+
+                    $("#wx-" + cfg.dayId).html(
+                        '<div class="wx-head">' +
+                            '<span class="wx-loc">' + w.ic + " " + cfg.label + " " + w.txt + "</span>" +
+                            '<span class="' + srcCls + '">' + srcTxt + "</span>" +
+                        "</div>" +
+                        '<div class="wx-metrics">' +
+                            '<span class="wx-pill">🌡️ ' + tMin + "°C ～ " + tMax + "°C</span>" +
+                            '<span class="' + feelsCls + '">🥶 體感 ' + fMin + "°C ～ " + fMax + "°C</span>" +
+                            '<span class="' + snowCls + '">' + snowTxt + "</span>" +
+                        "</div>"
+                    );
+                });
+                var ts = payload.updatedAt ? payload.updatedAt : "";
+                $("#wx-status-text").text((isLive ? "🌤️ 即時天氣已更新" : "🌤️ 顯示離線快取天氣") + (ts ? "（" + ts + "）" : ""));
+            }
+
+            function fetchLiveWeather(manual) {
+                var $btn = $("#btn-refresh-wx");
+                if (manual) $btn.text("⏳ 更新中…");
+                var url = "https://api.open-meteo.com/v1/forecast" +
+                    "?latitude=41.7687,43.0618,43.1907,43.5861,42.7752" +
+                    "&longitude=140.7288,141.3545,140.9947,142.4675,141.6923" +
+                    "&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,snowfall_sum,precipitation_probability_max" +
+                    "&timezone=Asia%2FTokyo&start_date=2026-12-14&end_date=2026-12-19";
+
+                fetch(url)
+                    .then(function (res) {
+                        if (!res.ok) throw new Error("HTTP " + res.status);
+                        return res.json();
+                    })
+                    .then(function (data) {
+                        var arr = Array.isArray(data) ? data : [data];
+                        var days = {};
+                        $.each(WX_DAY_CONFIG, function (_, cfg) {
+                            var loc = arr[cfg.locIdx];
+                            if (!loc || !loc.daily || !loc.daily.time) return;
+                            var idx = loc.daily.time.indexOf(cfg.date);
+                            if (idx < 0) return;
+                            days[cfg.dayId] = {
+                                code: loc.daily.weather_code[idx],
+                                tMin: loc.daily.temperature_2m_min[idx],
+                                tMax: loc.daily.temperature_2m_max[idx],
+                                fMin: loc.daily.apparent_temperature_min[idx],
+                                fMax: loc.daily.apparent_temperature_max[idx],
+                                snow: loc.daily.snowfall_sum[idx],
+                                pop: loc.daily.precipitation_probability_max ? loc.daily.precipitation_probability_max[idx] : null
+                            };
+                        });
+                        if (Object.keys(days).length) {
+                            var now = new Date();
+                            var hh = String(now.getHours()).padStart(2, "0");
+                            var mm = String(now.getMinutes()).padStart(2, "0");
+                            var payload = { updatedAt: (now.getMonth() + 1) + "/" + now.getDate() + " " + hh + ":" + mm, days: days };
+                            try { localStorage.setItem(WX_CACHE_KEY, JSON.stringify(payload)); } catch (err) { }
+                            renderWeatherPayload(payload, true);
+                        }
+                    })
+                    .catch(function () {
+                        try {
+                            var cached = JSON.parse(localStorage.getItem(WX_CACHE_KEY));
+                            if (cached && cached.days) {
+                                renderWeatherPayload(cached, false);
+                                return;
+                            }
+                        } catch (err) { }
+                        $("#wx-status-text").text("🌤️ 顯示預設參考天氣（連網後可點更新即時預報）");
+                    })
+                    .finally(function () {
+                        if (manual) $btn.text("🔄 更新天氣");
+                    });
+            }
+
+            try {
+                var initialWx = JSON.parse(localStorage.getItem(WX_CACHE_KEY));
+                if (initialWx && initialWx.days) renderWeatherPayload(initialWx, false);
+            } catch (err) { }
+            if (navigator.onLine !== false) {
+                fetchLiveWeather(false);
+            } else {
+                $("#wx-status-text").text("🌤️ 離線模式：顯示已快取／參考天氣");
+            }
+            $("#btn-refresh-wx").on("click", function () { fetchLiveWeather(true); });
+
+            // ---------- PWA 離線瀏覽（Service Worker 註冊＋安裝提示＋離線狀態偵測） ----------
+            function updateOnlineUI() {
+                var offline = navigator.onLine === false;
+                $("#offline-banner").toggleClass("is-visible", offline);
+                if (offline) $("#pwa-status-text").text("📡 離線瀏覽中");
+            }
+            window.addEventListener("online", function () {
+                updateOnlineUI();
+                $("#pwa-status-text").text("✅ 已恢復連線・離線快取就緒");
+                fetchLiveWeather(false);
+            });
+            window.addEventListener("offline", updateOnlineUI);
+            updateOnlineUI();
+
+            var deferredInstallPrompt = null;
+            window.addEventListener("beforeinstallprompt", function (e) {
+                e.preventDefault();
+                deferredInstallPrompt = e;
+                $("#btn-pwa-install").text("📲 一鍵安裝 App");
+            });
+
+            $("#btn-pwa-install").on("click", function () {
+                if (deferredInstallPrompt) {
+                    deferredInstallPrompt.prompt();
+                    deferredInstallPrompt.userChoice.then(function () {
+                        deferredInstallPrompt = null;
+                    });
+                } else {
+                    $("#pwa-tip").toggleClass("is-shown");
+                }
+            });
+
+            if ("serviceWorker" in navigator) {
+                navigator.serviceWorker.register("./sw.js").then(function () {
+                    if (navigator.onLine !== false) {
+                        $("#pwa-status-text").text("✅ PWA 離線快取已就緒");
+                    }
+                    $("#btn-pwa-install").addClass("is-ready");
+                }).catch(function () {
+                    $("#pwa-status-text").text("ℹ️ 離線快取需透過 HTTPS 啟用");
+                });
+            } else {
+                $("#pwa-status-text").text("ℹ️ 此瀏覽器不支援離線快取");
+            }
 
             $("#btn-expand-all").on("click", function () {
                 $("#sec-itinerary .card").each(function () { setCard($(this), true); });
