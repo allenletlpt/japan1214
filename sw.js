@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hokkaido2026-pwa-v5';
+const CACHE_NAME = 'hokkaido2026-pwa-v6';
 
 const CORE_ASSETS = [
   './',

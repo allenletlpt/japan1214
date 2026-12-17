@@ -1851,6 +1851,150 @@
             font-family: inherit;
         }
 
+        /* ===== 飯店櫃檯預約計程車日文複製卡 ===== */
+        .taxi-reserve-box {
+            margin-top: 10px;
+            padding: 12px 13px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #fffaf0, #f4f8ff);
+            border: 1.5px solid #ffd599;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, .10);
+        }
+        .taxi-res-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+        .taxi-res-title {
+            font-size: .9rem;
+            font-weight: 800;
+            color: #9a3412;
+        }
+        .taxi-res-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+        .taxi-res-label {
+            font-size: .8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .taxi-res-time-input {
+            padding: 5px 10px;
+            border: 1.5px solid #f59e0b;
+            border-radius: 10px;
+            background: #fff;
+            color: #1e293b;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 800;
+            line-height: 1.25;
+            min-height: 36px;
+        }
+        .taxi-res-presets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        .taxi-res-preset {
+            border: 1px solid #fcd34d;
+            background: #fff;
+            color: #9a3412;
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: .78rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background .15s, color .15s, border-color .15s;
+        }
+        .taxi-res-preset.active {
+            background: linear-gradient(135deg, #f59e0b, #ea580c);
+            color: #fff;
+            border-color: #ea580c;
+        }
+        .taxi-res-text {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px 11px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 11px;
+            background: #fff;
+            color: #0f172a;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            line-height: 1.55;
+            resize: vertical;
+            outline: none;
+        }
+        .taxi-res-text:focus {
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, .16);
+        }
+        .taxi-res-zh {
+            font-size: .78rem;
+            color: var(--muted);
+            margin: 5px 2px 9px;
+            line-height: 1.45;
+        }
+        .taxi-res-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+        .taxi-res-copy {
+            flex: 1 1 135px;
+            background: linear-gradient(135deg, #5b8ef4, #4073e0);
+            color: #fff;
+            border: 0;
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: .84rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            box-shadow: 0 3px 8px rgba(64, 115, 224, .22);
+        }
+        .taxi-res-copy.copied {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+        .taxi-res-show {
+            flex: 1 1 135px;
+            background: linear-gradient(135deg, #f59e0b, #ea580c);
+            color: #fff;
+            border: 0;
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: .84rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            box-shadow: 0 3px 8px rgba(234, 88, 12, .22);
+        }
+        .taxi-res-reset {
+            background: #fff;
+            color: var(--muted);
+            border: 1px solid #d5e3fc;
+            border-radius: 10px;
+            padding: 8px 11px;
+            font-size: .78rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .live-pill.taxi {
+            background: #fff7ed;
+            color: #c2410c;
+            border-color: #fed7aa;
+        }
+
         /* ===== 平板／桌機（寬螢幕加強排版） ===== */
         @media (max-width: 639px) {
             html { font-size: 120%; }
@@ -1898,8 +2042,8 @@
             <button type="button" class="update-badge" id="update-badge" title="點擊切換完整更新時間">
                 <span class="ub-dot" aria-hidden="true"></span>
                 <span>🕒</span>
-                <span class="ub-short">更新 <time datetime="2026-12-17T22:01:00+08:00">12/17 22:01</time></span>
-                <span class="ub-full">更新：<time datetime="2026-12-17T22:01:00+08:00">2026/12/17 22:01（台灣時間）</time></span>
+                <span class="ub-short">更新 <time datetime="2026-12-17T22:41:00+08:00">12/17 22:41</time></span>
+                <span class="ub-full">更新：<time datetime="2026-12-17T22:41:00+08:00">2026/12/17 22:41（台灣時間）</time></span>
             </button>
             <div class="snowflakes" aria-hidden="true">
                 <span>❄️</span><span>❅</span><span>✦</span><span>❄️</span><span>❆</span><span>✧</span>
@@ -1959,6 +2103,7 @@
                 <a class="live-pill jr" href="https://www3.jrhokkaido.co.jp/trainlocation/index_tc.html" target="_blank" rel="noopener">📍 JR列車即時位置</a>
                 <a class="live-pill" href="https://334.co.jp/cht/" target="_blank" rel="noopener">🚡 函館山纜車＋即時影像</a>
                 <a class="live-pill" href="https://www.hokkaido-airports.com/zh-tw/new-chitose/flight/today/" target="_blank" rel="noopener">✈️ 新千歲今日航班</a>
+                <a class="live-pill taxi" href="#taxi-reserve-box" data-goto="taxi-reserve-box">🚕 預約計程車日文</a>
                 <a class="live-pill snow" href="#card-snow-backup" data-goto="card-snow-backup">❄️ 大雪停駛備案 ➜</a>
             </div>
             <div class="live-meta">
@@ -2642,6 +2787,29 @@
                                 <div class="addr-btns">
                                     <button type="button" class="taxi-btn js-taxi" data-jp-name="空港連絡バス すすきの乗り場（すしざんまい前）" data-jp-addr="〒064-0804 北海道札幌市中央区南4条西3丁目" data-en-addr="Minami 4-jo Nishi 3-chome, Chuo-ku, Sapporo (Susukino Airport Bus Stop)" data-tel="">🚕 給司機看（薄野機場巴士）</button>
                                     <button type="button" class="copy-jp-btn js-copy" data-copy="〒064-0804 北海道札幌市中央区南4条西3丁目 空港連絡バスすすきの乗り場">📋 複製日文</button>
+                                </div>
+                            </div>
+                            <div class="taxi-reserve-box" id="taxi-reserve-box">
+                                <div class="taxi-res-head">
+                                    <div class="taxi-res-title">🏨 請飯店櫃檯預約計程車日文（可改時間・一鍵複製）</div>
+                                </div>
+                                <div class="taxi-res-controls">
+                                    <label class="taxi-res-label" for="taxi-res-time">⏰ 預約時間：</label>
+                                    <input type="time" id="taxi-res-time" class="taxi-res-time-input" value="08:00" step="300" aria-label="計程車預約時間">
+                                    <div class="taxi-res-presets" role="group" aria-label="快捷時間">
+                                        <button type="button" class="taxi-res-preset active" data-time="08:00">08:00</button>
+                                        <button type="button" class="taxi-res-preset" data-time="08:30">08:30</button>
+                                        <button type="button" class="taxi-res-preset" data-time="09:00">09:00</button>
+                                        <button type="button" class="taxi-res-preset" data-time="09:30">09:30</button>
+                                        <button type="button" class="taxi-res-preset" data-time="10:00">10:00</button>
+                                    </div>
+                                </div>
+                                <textarea id="taxi-res-text" class="taxi-res-text" rows="3" aria-label="日文預約句（可直接微調）">明日の朝8時に、JR札幌駅南口までタクシーを1台予約してください。2人で、大きなスーツケースがあります。</textarea>
+                                <div class="taxi-res-zh" id="taxi-res-zh">💬 中文：請幫我預約明天早上 08:00 前往 JR 札幌站南口的計程車 1 台。共 2 人，有大型行李箱。（文字框內也可手動微調）</div>
+                                <div class="taxi-res-actions">
+                                    <button type="button" class="taxi-res-copy js-copy" id="btn-taxi-res-copy" data-copy-from="#taxi-res-text" data-copy="明日の朝8時に、JR札幌駅南口までタクシーを1台予約してください。2人で、大きなスーツケースがあります。">📋 一鍵複製日文</button>
+                                    <button type="button" class="taxi-res-show" id="btn-taxi-res-show">👀 放大給櫃檯看</button>
+                                    <button type="button" class="taxi-res-reset" id="btn-taxi-res-reset" title="重設為 08:00 預設句">↺ 重設 8:00</button>
                                 </div>
                             </div>
                         </div>
@@ -3908,14 +4076,20 @@
                     // 神社與注意事項區塊：自動展開第一張卡
                     var $first = $target.find(".card").first();
                     if (!$first.hasClass("open")) setCard($first, true);
+                } else {
+                    var $parentCard = $target.closest(".card");
+                    if ($parentCard.length && !$parentCard.hasClass("open")) {
+                        setCard($parentCard, true);
+                    }
                 }
                 scrollToEl($target);
             });
 
-            // ---------- 一鍵複製英文地址／日文地址／取票代碼 ----------
+            // ---------- 一鍵複製英文地址／日文地址／取票代碼／預約日文 ----------
             $(document).on("click", "#btn-copy-addr, .js-copy", function () {
                 var $btn = $(this);
-                var text = $btn.attr("data-copy") || $btn.data("copy");
+                var fromSel = $btn.attr("data-copy-from");
+                var text = fromSel ? $(fromSel).val() : ($btn.attr("data-copy") || $btn.data("copy"));
                 var origText = $btn.data("orig-text") || $btn.text();
                 $btn.data("orig-text", origText);
                 function done() {
@@ -3931,14 +4105,17 @@
                 }
             });
 
-            // ---------- 計程車司機日文地址放大卡 ----------
-            function openTaxiModal(jpName, jpAddr, enAddr, tel) {
+            // ---------- 計程車司機日文地址／櫃檯預約日文放大卡 ----------
+            function openTaxiModal(jpName, jpAddr, enAddr, tel, opts) {
+                opts = opts || {};
+                $("#taxi-modal .modal-title").text(opts.title || "🚕 給計程車司機看（日文地址）");
+                $("#taxi-modal .taxi-lead").text(opts.lead || "運転手さんへ・ここまでお願いします");
                 $("#taxi-jp-name").text(jpName || "");
-                $("#taxi-jp-addr").text(jpAddr || "");
+                $("#taxi-jp-addr").text(jpAddr || "").toggle(!!jpAddr);
                 $("#taxi-en-addr").text(enAddr || "").toggle(!!enAddr);
                 $("#taxi-tel").text(tel ? "📞 TEL: " + tel + "（車機導航可輸電話）" : "").toggle(!!tel);
-                var fullCopy = $.trim((jpAddr || "") + " " + (jpName || ""));
-                $("#taxi-copy-btn").attr("data-copy", fullCopy).data("copy", fullCopy);
+                var fullCopy = opts.copyText != null ? opts.copyText : $.trim((jpAddr || "") + " " + (jpName || ""));
+                $("#taxi-copy-btn").attr("data-copy", fullCopy).data("copy", fullCopy).text(opts.copyLabel || "📋 複製日文地址").data("orig-text", opts.copyLabel || "📋 複製日文地址");
                 $("#taxi-modal").addClass("is-active").attr("aria-hidden", "false");
                 $("body").css("overflow", "hidden");
             }
@@ -3960,6 +4137,74 @@
             $("#taxi-modal").on("click", function (e) {
                 if ($(e.target).is("#taxi-modal")) closeTaxiModal();
             });
+
+            // ---------- 飯店櫃檯預約計程車日文（可編輯時間＋記憶設定） ----------
+            (function initTaxiReserveCard() {
+                var TIME_KEY = "hokkaido2026_taxiReserveTime";
+                var $time = $("#taxi-res-time");
+                var $text = $("#taxi-res-text");
+                var $zh = $("#taxi-res-zh");
+                var $copyBtn = $("#btn-taxi-res-copy");
+                if (!$time.length || !$text.length) return;
+
+                function formatJpAndZh(val) {
+                    var parts = (val || "08:00").split(":");
+                    var h = parseInt(parts[0], 10);
+                    var m = parseInt(parts[1], 10);
+                    if (isNaN(h)) h = 8;
+                    if (isNaN(m)) m = 0;
+                    var jpPeriod = h >= 5 && h < 12 ? "朝" : (h >= 18 ? "夜" : (h < 5 ? "早朝" : ""));
+                    var zhPeriod = h >= 5 && h < 12 ? "早上 " : (h === 12 ? "中午 " : (h >= 18 ? "晚上 " : (h < 5 ? "清晨 " : "下午 ")));
+                    var jpTime = jpPeriod + h + "時" + (m > 0 ? m + "分" : "");
+                    var hhmm = String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
+                    return {
+                        jp: "明日の" + jpTime + "に、JR札幌駅南口までタクシーを1台予約してください。2人で、大きなスーツケースがあります。",
+                        zh: "請幫我預約明天" + zhPeriod + hhmm + " 前往 JR 札幌站南口的計程車 1 台。共 2 人，有大型行李箱。"
+                    };
+                }
+
+                function applyTime(val, save) {
+                    var safeVal = /^\d{2}:\d{2}$/.test(val) ? val : "08:00";
+                    $time.val(safeVal);
+                    var res = formatJpAndZh(safeVal);
+                    $text.val(res.jp);
+                    $zh.text("💬 中文：" + res.zh + "（文字框內也可手動微調）");
+                    $copyBtn.attr("data-copy", res.jp).data("copy", res.jp);
+                    $(".taxi-res-preset").removeClass("active").filter('[data-time="' + safeVal + '"]').addClass("active");
+                    if (save) {
+                        try { localStorage.setItem(TIME_KEY, safeVal); } catch (err) { }
+                    }
+                }
+
+                try {
+                    var savedTime = localStorage.getItem(TIME_KEY);
+                    if (savedTime && /^\d{2}:\d{2}$/.test(savedTime)) applyTime(savedTime, false);
+                } catch (err) { }
+
+                $time.on("input change", function () {
+                    applyTime($(this).val(), true);
+                });
+                $(".taxi-res-preset").on("click", function () {
+                    applyTime($(this).attr("data-time"), true);
+                });
+                $text.on("input", function () {
+                    var v = $(this).val();
+                    $copyBtn.attr("data-copy", v).data("copy", v);
+                });
+                $("#btn-taxi-res-reset").on("click", function () {
+                    applyTime("08:00", true);
+                });
+                $("#btn-taxi-res-show").on("click", function () {
+                    var jpText = $.trim($text.val());
+                    var zhLine = $zh.text().replace(/^💬 中文：/, "").replace(/（文字框內也可手動微調）$/, "");
+                    openTaxiModal(jpText, zhLine, "", "", {
+                        title: "🏨 給飯店櫃檯看（預約計程車日文）",
+                        lead: "フロントの方へ・お願いします",
+                        copyText: jpText,
+                        copyLabel: "📋 複製預約日文"
+                    });
+                });
+            })();
 
             function fallbackCopy(str) {
                 var $tmp = $("<textarea>").val(str).css({ position: "fixed", opacity: 0 }).appendTo("body");
